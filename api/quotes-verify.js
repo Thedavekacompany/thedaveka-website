@@ -8,6 +8,19 @@ const PRODUCT = 'premium';
 const ACTIVE_STATES = ['SUBSCRIPTION_STATE_ACTIVE', 'SUBSCRIPTION_STATE_IN_GRACE_PERIOD'];
 let cachedToken = null;
 
+// Best-effort abuse guard (per warm server instance): at most 20 checks a minute per address.
+// The app only checks occasionally, so real users never get near this.
+const hits = new Map();
+function tooMany(req) {
+  const ip = String(req.headers['x-real-ip'] || (req.headers['x-forwarded-for'] || '').split(',')[0] || 'unknown').trim();
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < 60_000);
+  recent.push(now);
+  if (hits.size > 5000) hits.clear();
+  hits.set(ip, recent);
+  return recent.length > 20;
+}
+
 const b64url = (x) => Buffer.from(x).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 
 async function accessToken(sa) {
@@ -39,6 +52,7 @@ async function accessToken(sa) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
+  if (tooMany(req)) return res.status(429).json({ error: 'too_many_requests' });
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }

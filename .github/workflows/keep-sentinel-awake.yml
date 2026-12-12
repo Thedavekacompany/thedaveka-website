@@ -8,6 +8,9 @@ on:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
+# Needs no access to the repository.
+permissions: {}
+
 jobs:
   ping:
     runs-on: ubuntu-latest
