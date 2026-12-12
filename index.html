@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TheDaveka Technologies — AI systems built to watch what matters</title>
 <meta name="description" content="TheDaveka Technologies builds AI agents that guard your money and run your business. Based in Lagos, Nigeria.">
+<meta name="theme-color" content="#04060c">
+<meta property="og:title" content="TheDaveka Technologies">
+<meta property="og:description" content="AI systems that watch your blind spots. Built in Lagos.">
+<meta property="og:image" content="https://thedaveka.com/brand/profile-640.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -13,314 +17,508 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #05070d;
-    --bg-panel: #0a1120;
-    --bg-panel-2: #0c1424;
-    --rule: rgba(111,168,255,0.16);
-    --rule-strong: rgba(111,168,255,0.32);
-    --electric: #2f6bff;
-    --electric-bright: #6fa8ff;
-    --glow: rgba(47,107,255,0.35);
-    --live: #ffb020;
-    --text: #eef2fa;
-    --text-muted: #93a0b8;
-    --text-faint: #57607a;
-    --max: 1120px;
+    --bg:#04060c; --bg-2:#070b16; --panel:#0a1120; --panel-2:#0d1628;
+    --rule:rgba(111,168,255,.13); --rule-strong:rgba(111,168,255,.30);
+    --electric:#2f6bff; --electric-bright:#6fa8ff; --ice:#b9d3ff;
+    --glow:rgba(47,107,255,.35); --live:#ffb020; --ok:#3ddc97; --warn:#ff6b5e;
+    --text:#eef2fa; --text-muted:#97a3bb; --text-faint:#5b6580;
+    --max:1180px; --r:16px;
   }
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-  body{
-    margin:0; background: var(--bg); color: var(--text);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
-  }
-  h1, h2, h3, .wordmark{ font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.01em; }
-  a{ color: inherit; text-decoration: none; }
-  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-  .ambient{
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(700px 480px at 82% -8%, rgba(47,107,255,0.16), transparent 60%),
-      radial-gradient(600px 420px at -6% 40%, rgba(47,107,255,0.08), transparent 60%);
-  }
-  header, main, footer{ position: relative; z-index: 1; }
-  header{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 26px 28px; max-width: var(--max); margin: 0 auto;
-  }
-  .wordmark{ font-size: 19px; font-weight: 600; color: var(--text); display:flex; align-items:center; gap: 10px; }
-  .wordmark span{ color: var(--electric-bright); }
-  nav.links{ display:flex; align-items:center; gap: 34px; }
-  nav.links a{ font-size: 14.5px; color: var(--text-muted); transition: color .15s ease; }
-  nav.links a:hover{ color: var(--text); }
-  nav.links a.cta{ color: var(--bg); background: var(--electric-bright); padding: 9px 18px; border-radius: 3px; font-weight: 500; }
-  nav.links a.cta:hover{ background: #85b6ff; }
-  .nav-toggle{ display:none; background:none; border:none; color: var(--text); font-size: 22px; cursor:pointer; }
-  .hero{
-    max-width: var(--max); margin: 0 auto; padding: 64px 28px 90px;
-    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center;
-  }
-  .hero h1{ font-size: clamp(34px, 4.6vw, 54px); font-weight: 600; line-height: 1.12; color: var(--text); }
-  .hero p.lede{ margin-top: 22px; max-width: 46ch; color: var(--text-muted); font-size: 17px; line-height: 1.65; }
-  .hero .actions{ margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn{ display: inline-block; padding: 13px 22px; border-radius: 3px; font-size: 14.5px; font-weight: 500; transition: all .15s ease; cursor: pointer; border: none; font-family: inherit; }
-  .btn-primary{ background: var(--electric); color: #fff; box-shadow: 0 0 0 1px var(--electric), 0 8px 24px -8px var(--glow); }
-  .btn-primary:hover{ background: var(--electric-bright); box-shadow: 0 0 0 1px var(--electric-bright), 0 8px 28px -6px var(--glow); }
-  .btn-ghost{ color: var(--text); box-shadow: 0 0 0 1px var(--rule-strong); background: transparent; }
-  .btn-ghost:hover{ box-shadow: 0 0 0 1px var(--electric-bright); }
-  .btn-small{ padding: 9px 16px; font-size: 13px; }
-  .hero .locale{ margin-top: 30px; font-size: 13px; color: var(--text-faint); display:flex; align-items:center; gap: 8px; }
-  .dot{ width:6px; height:6px; border-radius:50%; background: var(--live); display:inline-block; flex-shrink:0; }
-  .signal{ position: relative; height: 260px; }
-  .signal svg{ width: 100%; height: 100%; display:block; }
-  .signal-line{ fill:none; stroke: var(--electric-bright); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 2.2s ease-out forwards; }
-  .rail{ stroke: var(--rule-strong); stroke-width: 1; }
-  @keyframes draw{ to{ stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce){ .signal-line{ animation: none; stroke-dashoffset: 0; } }
-  section{ max-width: var(--max); margin: 0 auto; padding: 84px 28px; border-top: 1px solid var(--rule); }
-  section > .head{ display:flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 46px; }
-  section h2{ font-size: clamp(24px, 3vw, 32px); font-weight: 600; }
-  section .head p{ color: var(--text-muted); max-width: 38ch; font-size: 15px; margin: 10px 0 0; }
-  .about-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 60px; }
-  .about-grid p{ color: var(--text-muted); font-size: 16px; max-width: 52ch; }
-  .facts{ display:flex; flex-direction: column; gap: 20px; padding-left: 22px; border-left: 1px solid var(--rule); }
-  .facts dt{ font-size: 12.5px; color: var(--text-faint); margin-bottom: 3px; }
-  .facts dd{ margin:0; font-size: 15.5px; color: var(--text); }
-  .product-list{ border-top: 1px solid var(--rule); }
-  .product{ display: grid; grid-template-columns: 220px 1fr auto; gap: 32px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--rule); position: relative; }
-  .product .name{ display:flex; align-items:center; gap: 10px; font-size: 19px; font-weight: 600; }
-  .status{ font-size: 11.5px; font-weight: 500; padding: 4px 9px; border-radius: 2px; letter-spacing: 0.02em; }
-  .status.live{ color: var(--live); box-shadow: inset 0 0 0 1px rgba(255,176,32,0.4); }
-  .status.soon{ color: var(--text-faint); box-shadow: inset 0 0 0 1px var(--rule-strong); }
-  .product .desc{ color: var(--text-muted); font-size: 15px; max-width: 54ch; }
-  .product .desc .meta{ display:block; margin-top: 6px; color: var(--text-faint); font-size: 13px; }
-  .product .action{ display:flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-  .product .action a, .product .action button{ font-size: 14px; color: var(--electric-bright); white-space: nowrap; background:none; }
-  .product .action a:hover, .product .action button:hover{ color: #fff; }
-  .product.dim .name, .product.dim .desc{ color: var(--text-faint); }
-  .product.dim .name{ color: var(--text-muted); }
-  .sentinel-charts{ position: absolute; right: 0; top: 0; bottom: 0; width: 260px; opacity: 0.16; pointer-events: none; overflow: hidden; display:flex; }
-  .sentinel-charts img{ height: 100%; width: auto; object-fit: cover; }
-  @media (max-width: 860px){ .sentinel-charts{ display:none; } }
-  .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 60px; }
-  .contact-grid p{ color: var(--text-muted); font-size: 16px; max-width: 44ch; }
-  .contact-list{ list-style:none; margin:0; padding:0; }
-  .contact-list li{ padding: 16px 0; border-bottom: 1px solid var(--rule); display:flex; justify-content: space-between; gap: 20px; }
-  .contact-list li:first-child{ padding-top: 0; }
-  .contact-list .label{ color: var(--text-faint); font-size: 13px; }
-  .contact-list .value{ font-size: 15.5px; text-align:right; }
-  .contact-list a.value:hover{ color: var(--electric-bright); }
-  footer{ border-top: 1px solid var(--rule); }
-  footer .wrap{ padding: 30px 28px; display:flex; justify-content: space-between; align-items:center; font-size: 13px; color: var(--text-faint); }
-  .footer-brand{ display:flex; align-items:center; gap:8px; }
-  .footer-mark{ height:16px; width:auto; opacity:0.8; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4,.wordmark,.display{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(47,107,255,.45)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(900px 600px at 85% -10%,rgba(47,107,255,.14),transparent 60%),radial-gradient(700px 500px at -10% 35%,rgba(47,107,255,.07),transparent 60%)}
+  header,main,footer{position:relative;z-index:1}
 
-  .footer-links{ display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
-  .footer-links a{ color: var(--text-muted); }
-  .footer-links a:hover{ color: var(--text); }
-  .faq-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 22px; }
-  .faq-tab{ background:none; border:none; font-family:inherit; font-size:14px; color: var(--text-muted); padding: 8px 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--rule-strong); cursor:pointer; }
-  .faq-tab:hover{ color: var(--text); }
-  .faq-tab.on{ color: var(--bg); background: var(--electric-bright); box-shadow:none; }
-  .faq-group{ display:none; border-top: 1px solid var(--rule); }
-  .faq-group.on{ display:block; }
-  .faq-group details{ border-bottom: 1px solid var(--rule); padding: 18px 0; }
-  .faq-group summary{ cursor:pointer; font-family:'Space Grotesk',sans-serif; font-size: 17px; font-weight: 500; list-style:none; display:flex; justify-content:space-between; gap:20px; }
-  .faq-group summary::-webkit-details-marker{ display:none; }
-  .faq-group summary::after{ content:'+'; color: var(--electric-bright); font-size: 20px; line-height:1; }
-  .faq-group details[open] summary::after{ content:'\2212'; }
-  .faq-group details p, .faq-group details ul{ color: var(--text-muted); font-size: 15px; max-width: 72ch; margin: 12px 0 0; }
-  .faq-group details ul{ padding-left: 20px; }
-  .faq-group details a{ color: var(--electric-bright); }
-  .faq-group details strong{ color: var(--text); }
-  @media (max-width: 860px){ footer .wrap{ flex-direction:column; align-items:flex-start; gap:12px; } }
+  /* ---------- header */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .25s ease,border-color .25s ease,padding .25s ease;border-bottom:1px solid transparent}
+  .bar.scrolled{background:rgba(4,6,12,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--rule)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;transition:height .25s ease}
+  .bar.scrolled .wrap{height:62px}
+  .wordmark{font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+  .wordmark img{width:28px;height:28px;border-radius:7px}
+  .wordmark .wm{color:var(--text)}
+  .wordmark .wm span{color:var(--electric-bright)}
+  nav.links{display:flex;align-items:center;gap:30px}
+  nav.links a{font-size:14.5px;color:var(--text-muted);transition:color .15s ease;position:relative}
+  nav.links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--electric-bright);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  nav.links a:not(.cta):hover{color:var(--text)}
+  nav.links a:not(.cta):hover::after{transform:scaleX(1)}
+  nav.links a.cta{color:#fff;background:var(--electric);padding:9px 18px;border-radius:999px;font-weight:500;box-shadow:0 6px 20px -8px var(--glow)}
+  nav.links a.cta:hover{background:#3d78ff}
+  .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;padding:6px}
 
-  /* Modal */
-  .modal-overlay{
-    position: fixed; inset: 0; z-index: 50; background: rgba(2,3,7,0.72);
-    display: none; align-items: flex-start; justify-content: center;
-    padding: 60px 20px; overflow-y: auto; backdrop-filter: blur(3px);
-  }
-  .modal-overlay.open{ display: flex; }
-  .modal{
-    background: var(--bg-panel); border: 1px solid var(--rule-strong); border-radius: 6px;
-    max-width: 640px; width: 100%; padding: 40px 36px 36px; position: relative;
-    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
-    animation: modalIn .25s ease-out;
-  }
-  @keyframes modalIn{ from{ opacity:0; transform: translateY(8px);} to{opacity:1; transform:translateY(0);} }
-  @media (prefers-reduced-motion: reduce){ .modal{ animation: none; } }
-  .modal-close{
-    position: absolute; top: 20px; right: 20px; background: none; border: none;
-    color: var(--text-faint); font-size: 22px; cursor: pointer; line-height: 1; padding: 4px;
-  }
-  .modal-close:hover{ color: var(--text); }
-  .modal .status.live{ display:inline-block; margin-bottom: 14px; }
-  .modal h3{ font-size: 26px; font-weight: 600; margin-bottom: 6px; }
-  .modal .sub{ color: var(--text-muted); font-size: 15px; margin-bottom: 28px; }
-  .modal h4{
-    font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--electric-bright); text-transform: uppercase; letter-spacing: 0.06em;
-    margin: 26px 0 10px;
-  }
-  .modal h4:first-of-type{ margin-top: 0; }
-  .modal p{ color: var(--text-muted); font-size: 15px; line-height: 1.65; margin: 0; }
-  .modal ul{ margin: 0; padding-left: 20px; color: var(--text-muted); font-size: 15px; line-height: 1.7; }
-  .modal ul li{ margin-bottom: 6px; }
-  .modal ol{ margin: 0; padding-left: 20px; color: var(--text-muted); font-size: 15px; line-height: 1.7; }
-  .modal ol li{ margin-bottom: 8px; }
-  .modal ol li strong{ color: var(--text); }
+  /* ---------- hero */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+  #net{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .hero-mark{position:absolute;z-index:1;left:78%;top:42%;width:min(20vw,270px);transform:translate(-50%,-50%);opacity:.95;filter:drop-shadow(0 0 36px rgba(47,107,255,.45));animation:float 7s ease-in-out infinite;pointer-events:none}
+  @keyframes float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 12px))}}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--text-muted);padding:7px 14px 7px 10px;border-radius:999px;background:rgba(10,17,32,.7);box-shadow:inset 0 0 0 1px var(--rule-strong);backdrop-filter:blur(6px)}
+  .pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
+  .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--live);animation:ping 2.2s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+  .hero h1{margin-top:26px;font-size:clamp(40px,7vw,92px);font-weight:600;line-height:1.02;max-width:13ch}
+  .grad{background:linear-gradient(100deg,#fff 0%,var(--ice) 35%,var(--electric-bright) 70%,#3d78ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rotator{margin-top:26px;font-size:clamp(17px,2vw,21px);color:var(--text-muted);min-height:1.6em;display:flex;gap:.4em;flex-wrap:wrap}
+  .rotator b{font-weight:500;color:var(--text)}
+  .rotator .caret{display:inline-block;width:2px;height:1.05em;background:var(--electric-bright);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:500;transition:all .2s ease;cursor:pointer;border:none;font-family:inherit;white-space:nowrap}
+  .btn-primary{background:var(--electric);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 10px 30px -10px var(--glow)}
+  .btn-primary:hover{background:#3d78ff;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 14px 36px -10px var(--glow)}
+  .btn-ghost{color:var(--text);box-shadow:inset 0 0 0 1px var(--rule-strong);background:rgba(10,17,32,.5)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--electric-bright);transform:translateY(-1px)}
+  .btn-small{padding:10px 18px;font-size:14px}
+  .btn .arr{transition:transform .2s ease}
+  .btn:hover .arr{transform:translateX(3px)}
+  .hero-stats{margin-top:56px;display:flex;gap:44px;flex-wrap:wrap}
+  .hero-stats div{border-left:1px solid var(--rule-strong);padding-left:16px}
+  .hero-stats strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;color:var(--text)}
+  .hero-stats span{font-size:13px;color:var(--text-faint)}
+  .scroll-cue{position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);width:22px;height:36px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule-strong)}
+  .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--electric-bright);animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
-  @media (max-width: 860px){
-    nav.links{
-      position: fixed; inset: 64px 0 0 0; background: var(--bg); flex-direction: column;
-      align-items: flex-start; padding: 30px 28px; gap: 22px; border-top: 1px solid var(--rule);
-      transform: translateY(-8px); opacity: 0; pointer-events: none; transition: all .18s ease;
-    }
-    nav.links.open{ opacity:1; pointer-events:auto; transform: translateY(0); }
-    .nav-toggle{ display:block; }
-    .hero{ grid-template-columns: 1fr; padding-top: 40px; }
-    .signal{ order:-1; height: 180px; }
-    .about-grid, .contact-grid{ grid-template-columns: 1fr; gap: 40px; }
-    .facts{ border-left:none; border-top: 1px solid var(--rule); padding-left:0; padding-top: 22px; }
-    .product{ grid-template-columns: 1fr; gap: 10px; }
-    .product .action{ align-items: flex-start; margin-top: 4px; }
-    section{ padding: 60px 24px; }
-    section > .head{ flex-direction:column; align-items:flex-start; }
-    .modal{ padding: 30px 22px 26px; }
+  /* ---------- ticker */
+  .ticker{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden;background:var(--bg-2);position:relative;z-index:1}
+  .ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-item{display:flex;align-items:center;gap:14px;padding:16px 26px;font-size:14px;color:var(--text-muted);white-space:nowrap}
+  .ticker-item::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--electric-bright);opacity:.8}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- sections */
+  section{padding:120px 0;position:relative}
+  .kicker{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:var(--electric-bright);text-transform:uppercase;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--electric-bright)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+  .sec-head h2{margin-top:16px;font-size:clamp(30px,4.4vw,52px);font-weight:600;line-height:1.06;max-width:18ch}
+  .sec-head p{color:var(--text-muted);max-width:40ch;font-size:16px;margin:0}
+
+  /* ---------- products (bento) */
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .card{position:relative;border-radius:var(--r);background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden;isolation:isolate;transition:box-shadow .3s ease,transform .3s ease}
+  .card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s ease;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(47,107,255,.16),transparent 60%)}
+  .card:hover{box-shadow:inset 0 0 0 1px var(--rule-strong),0 30px 60px -30px rgba(0,0,0,.7)}
+  .card:hover::before{opacity:1}
+  .card-body{padding:34px}
+  .c-sentinel{grid-column:span 7;display:grid;grid-template-rows:auto 1fr}
+  .c-veka{grid-column:span 5}
+  .c-quotes{grid-column:span 7}
+  .c-stream{grid-column:span 5}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .tag.live{color:var(--live);box-shadow:inset 0 0 0 1px rgba(255,176,32,.38);background:rgba(255,176,32,.06)}
+  .tag.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--live)}
+  .tag.soon{color:var(--text-faint);box-shadow:inset 0 0 0 1px var(--rule-strong)}
+  .card h3{margin-top:16px;font-size:30px;font-weight:600}
+  .card .lead{margin:10px 0 0;color:var(--text-muted);font-size:15.5px;max-width:52ch}
+  .card .lead strong{color:var(--text);font-weight:500}
+  .meta{margin-top:14px;font-size:13px;color:var(--text-faint)}
+  .card .row{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+  .ill{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);position:absolute;right:16px;top:14px}
+
+  /* Sentinel mock */
+  .mock{position:relative;margin:0 34px 34px;padding:22px;border-radius:12px;background:rgba(4,6,12,.65);box-shadow:inset 0 0 0 1px var(--rule)}
+  .trade{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .trade .t1{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600}
+  .trade .t2{font-size:13px;color:var(--text-faint)}
+  .limit{margin-top:18px}
+  .limit .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted)}
+  .meter{margin-top:8px;height:8px;border-radius:99px;background:rgba(111,168,255,.1);overflow:hidden;position:relative}
+  .meter i{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--electric),var(--electric-bright));transition:width 1.4s cubic-bezier(.2,.8,.2,1),background .4s ease}
+  .meter .cap{position:absolute;top:-3px;bottom:-3px;left:40%;width:2px;background:var(--text);opacity:.7}
+  .verdict{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:14px;padding:11px 14px;border-radius:10px;opacity:0;transform:translateY(6px);transition:all .5s ease}
+  .verdict.show{opacity:1;transform:none}
+  .verdict.hold{background:rgba(255,107,94,.08);box-shadow:inset 0 0 0 1px rgba(255,107,94,.35);color:#ffb3ab}
+  .verdict.ok{background:rgba(61,220,151,.08);box-shadow:inset 0 0 0 1px rgba(61,220,151,.35);color:#a9f0cf}
+  .score{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid var(--rule)}
+  .ring{width:58px;height:58px;flex:none}
+  .ring circle{fill:none;stroke-width:6}
+  .ring .bgc{stroke:rgba(111,168,255,.12)}
+  .ring .fg{stroke:var(--electric-bright);stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);transform:rotate(-90deg);transform-origin:50% 50%}
+  .score b{font-family:'Space Grotesk',sans-serif;font-size:15px}
+  .score small{display:block;color:var(--text-faint);font-size:12.5px}
+
+  /* VEKA mock */
+  .chat{margin:0 34px 34px;border-radius:14px;background:rgba(4,6,12,.65);box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}
+  .chat-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule);font-size:13.5px}
+  .chat-top .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--electric),var(--electric-bright));display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+  .chat-top small{display:block;color:var(--text-faint);font-size:11.5px}
+  .msgs{padding:16px;display:flex;flex-direction:column;gap:9px;min-height:214px}
+  .msg{max-width:84%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(6px);transition:all .35s ease}
+  .msg.show{opacity:1;transform:none}
+  .msg.me{align-self:flex-end;background:var(--electric);color:#fff;border-bottom-right-radius:4px}
+  .msg.bot{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:4px}
+  .typing{align-self:flex-start;display:none;gap:4px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.07)}
+  .typing.show{display:flex}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--text-muted);animation:dot 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 16px 14px}
+  .chips span{font-size:11.5px;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule-strong);color:var(--text-muted)}
+
+  /* Quotes mock */
+  .c-quotes{display:grid;grid-template-columns:1fr 250px;align-items:center}
+  .phone{margin:30px 34px 30px 0;width:216px;height:430px;border-radius:34px;padding:9px;background:#0b0f1a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 60px -20px rgba(0,0,0,.8);justify-self:end;position:relative}
+  .screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#1d3557 0%,#264b6e 45%,#e07a3a 100%)}
+  .screen .glow{position:absolute;width:260px;height:260px;left:55%;top:66%;border-radius:50%;background:radial-gradient(rgba(255,196,120,.55),transparent 65%);transform:translate(-50%,-50%)}
+  .screen .notch{position:absolute;top:8px;left:50%;width:70px;height:18px;margin-left:-35px;border-radius:10px;background:#0b0f1a}
+  .qbox{position:absolute;left:16px;right:16px;top:70px;padding:14px;border-radius:14px;background:rgba(0,0,0,.24)}
+  .qbox p{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:15.5px;line-height:1.4;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);min-height:4.2em}
+  .qbox small{display:block;margin-top:8px;font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+  .qbox .pill{display:inline-block;margin-top:10px;font-size:9.5px;font-weight:700;color:#fff;background:#d62828;padding:4px 10px;border-radius:999px}
+  .styles{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+  .styles span{font-size:12.5px;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule-strong);color:var(--text-muted)}
+
+  /* Stream */
+  .c-stream{display:flex;flex-direction:column;justify-content:space-between;min-height:320px;background:radial-gradient(500px circle at 100% 0%,rgba(47,107,255,.12),transparent 60%),linear-gradient(180deg,var(--panel-2),var(--panel))}
+  .c-stream h3{color:var(--text-muted)}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:70px;padding:0 34px 34px}
+  .bars i{flex:1;background:linear-gradient(180deg,var(--electric-bright),transparent);opacity:.35;border-radius:3px 3px 0 0;animation:eq 1.6s ease-in-out infinite alternate}
+  @keyframes eq{from{height:12%}to{height:100%}}
+
+  /* ---------- principles */
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pr{padding:30px 26px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule);background:rgba(10,17,32,.45);transition:transform .3s ease,box-shadow .3s ease}
+  .pr:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--rule-strong)}
+  .pr .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(47,107,255,.12);box-shadow:inset 0 0 0 1px var(--rule-strong);color:var(--electric-bright)}
+  .pr .ico svg{width:22px;height:22px}
+  .pr h4{margin-top:22px;font-size:19px;font-weight:600}
+  .pr p{margin:10px 0 0;font-size:14.5px;color:var(--text-muted)}
+
+  /* ---------- about */
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:start}
+  .about .big{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.35;font-weight:500;color:var(--text);margin:0}
+  .about .big em{font-style:normal;color:var(--electric-bright)}
+  .about p.more{color:var(--text-muted);font-size:16px;margin:24px 0 0;max-width:56ch}
+  .facts{margin:0;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule);background:rgba(10,17,32,.5);padding:8px 26px}
+  .facts div{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .facts div:last-child{border-bottom:none}
+  .facts dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-bottom:4px}
+  .facts dd{margin:0;font-size:15.5px}
+  .mark{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .mark img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 0 1px var(--rule-strong),0 20px 40px -20px var(--glow)}
+
+  /* ---------- FAQ */
+  .faq-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .faq-tab{background:none;border:none;font-family:inherit;font-size:14px;color:var(--text-muted);padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule-strong);cursor:pointer;transition:all .2s ease}
+  .faq-tab:hover{color:var(--text)}
+  .faq-tab.on{color:#fff;background:var(--electric);box-shadow:none}
+  .faq-group{display:none;border-top:1px solid var(--rule)}
+  .faq-group.on{display:block;animation:fadeUp .35s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .faq-group details{border-bottom:1px solid var(--rule);padding:20px 0}
+  .faq-group summary{cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px;transition:color .2s ease}
+  .faq-group summary:hover{color:var(--ice)}
+  .faq-group summary::-webkit-details-marker{display:none}
+  .faq-group summary::after{content:'+';color:var(--electric-bright);font-size:22px;line-height:1;transition:transform .25s ease}
+  .faq-group details[open] summary::after{transform:rotate(45deg)}
+  .faq-group details p,.faq-group details ul{color:var(--text-muted);font-size:15px;max-width:76ch;margin:12px 0 0}
+  .faq-group details ul{padding-left:20px}
+  .faq-group details a{color:var(--electric-bright)}
+  .faq-group details strong{color:var(--text)}
+
+  /* ---------- contact */
+  .cta-panel{position:relative;border-radius:24px;overflow:hidden;padding:64px 56px;background:radial-gradient(700px circle at 0% 0%,rgba(47,107,255,.28),transparent 55%),radial-gradient(600px circle at 100% 100%,rgba(111,168,255,.14),transparent 55%),var(--panel);box-shadow:inset 0 0 0 1px var(--rule-strong);display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .cta-panel h2{font-size:clamp(30px,4vw,48px);font-weight:600;line-height:1.08}
+  .cta-panel p{color:var(--text-muted);font-size:16px;max-width:44ch;margin:18px 0 0}
+  .cta-panel p a{color:var(--electric-bright)}
+  .contact-list{list-style:none;margin:0;padding:0}
+  .contact-list li{padding:14px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+  .contact-list li:last-child{border-bottom:none}
+  .contact-list .label{color:var(--text-faint);font-size:13px}
+  .contact-list .value{font-size:15.5px;text-align:right}
+  .contact-list a.value:hover{color:var(--electric-bright)}
+
+  /* ---------- footer */
+  footer{border-top:1px solid var(--rule);margin-top:40px}
+  .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding:56px 0 30px}
+  .foot h5{margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+  .foot a{display:block;color:var(--text-muted);font-size:14.5px;padding:4px 0}
+  .foot a:hover{color:var(--text)}
+  .foot p{color:var(--text-muted);font-size:14.5px;max-width:34ch;margin:14px 0 0}
+  .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0 30px;border-top:1px solid var(--rule);font-size:13px;color:var(--text-faint)}
+
+  /* ---------- modal */
+  .modal-overlay{position:fixed;inset:0;z-index:60;background:rgba(2,3,7,.75);display:none;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;backdrop-filter:blur(6px)}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--rule-strong);border-radius:18px;max-width:660px;width:100%;padding:42px 38px 38px;position:relative;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);animation:fadeUp .25s ease-out}
+  .modal-close{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--text-faint);font-size:24px;cursor:pointer;line-height:1;padding:4px}
+  .modal-close:hover{color:var(--text)}
+  .modal .status.live{display:inline-block;margin-bottom:14px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;color:var(--live);box-shadow:inset 0 0 0 1px rgba(255,176,32,.4)}
+  .modal h3{font-size:28px;font-weight:600;margin-bottom:6px}
+  .modal .sub{color:var(--text-muted);font-size:15px;margin-bottom:28px}
+  .modal h4{font-size:13px;font-weight:600;color:var(--electric-bright);text-transform:uppercase;letter-spacing:.08em;margin:26px 0 10px}
+  .modal h4:first-of-type{margin-top:0}
+  .modal p{color:var(--text-muted);font-size:15px;line-height:1.65;margin:0}
+  .modal ul,.modal ol{margin:0;padding-left:20px;color:var(--text-muted);font-size:15px;line-height:1.7}
+  .modal li{margin-bottom:6px}
+  .modal li strong{color:var(--text)}
+
+  /* ---------- WhatsApp float */
+  .wa-float{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:10px;padding:12px 16px 12px 12px;border-radius:999px;background:#1fa855;color:#fff;font-weight:600;font-size:15px;box-shadow:0 10px 30px -8px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease}
+  .wa-float:hover{background:#23c062;transform:translateY(-2px)}
+  .wa-float svg{width:24px;height:24px;flex:none}
+  .wa-float small{display:block;font-weight:400;font-size:12px;opacity:.85;line-height:1.2}
+  .wa-float span{line-height:1.25}
+
+  /* ---------- reveal (only when JS runs) */
+  .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;transform:none}
   }
-  .wa-float{ position: fixed; right: 16px; bottom: 16px; z-index: 50; display: inline-flex; align-items: center; gap: 10px;
-    padding: 12px 16px 12px 12px; border-radius: 999px; background: #1fa855; color: #fff; text-decoration: none;
-    font-weight: 600; font-size: 15px; box-shadow: 0 10px 30px -8px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
-  .wa-float:hover{ background: #23c062; }
-  .wa-float svg{ width: 24px; height: 24px; flex: none; }
-  .wa-float small{ display: block; font-weight: 400; font-size: 12px; opacity: .85; line-height: 1.2; }
-  .wa-float span{ line-height: 1.25; }
-  @media (max-width: 520px){ .wa-float small{ display: none; } }
+
+  /* ---------- responsive */
+  @media (max-width:980px){
+    .c-sentinel,.c-veka,.c-quotes,.c-stream{grid-column:span 12}
+    .principles{grid-template-columns:1fr 1fr}
+    .about,.cta-panel{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:980px){ .hero-mark{display:none} }
+  @media (max-width:860px){
+    .rotator{min-height:3.2em}
+    nav.links{position:fixed;inset:62px 0 auto 0;background:rgba(4,6,12,.97);flex-direction:column;align-items:flex-start;padding:26px 28px 30px;gap:20px;border-bottom:1px solid var(--rule);transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .2s ease}
+    nav.links.open{opacity:1;pointer-events:auto;transform:none}
+    .nav-toggle{display:block}
+    section{padding:84px 0}
+    .card-body{padding:26px}
+    .mock,.chat{margin:0 26px 26px}
+    .c-quotes{grid-template-columns:1fr}
+    .phone{justify-self:center;margin:0 0 30px}
+    .cta-panel{padding:40px 26px}
+    .modal{padding:32px 22px 26px}
+    .hero-stats{gap:26px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px}
+    .principles{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr}
+    .wa-float small{display:none}
+    .contact-list li{flex-direction:column;gap:2px}
+    .contact-list .value{text-align:left}
+    .bar .wrap{height:64px}
+  }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="grain"></div>
 
-<div class="ambient"></div>
-
-<header>
-  <a href="#top" class="wordmark">The<span>Daveka</span></a>
-  <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav.links').classList.toggle('open')">&#9776;</button>
-  <nav class="links">
-    <a href="#products">Products</a>
-    <a href="#about">About</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
-    <a href="#contact" class="cta">Get in touch</a>
-  </nav>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a href="#top" class="wordmark"><img src="/brand/profile-640.jpg" alt="" width="28" height="28"><span class="wm">The<span>Daveka</span></span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav.links').classList.toggle('open')">&#9776;</button>
+    <nav class="links" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+      <a href="#products">Products</a>
+      <a href="#principles">How we build</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="cta">Get in touch</a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
 
   <div class="hero">
-    <div>
-      <h1>We build the systems that watch your blind spots.</h1>
-      <p class="lede">TheDaveka Technologies designs AI agents that guard your money and run your business — built in Lagos, for Africa's traders, operators and builders.</p>
-      <div class="actions">
-        <a href="#products" class="btn btn-primary">See what we're building</a>
+    <canvas id="net" aria-hidden="true"></canvas>
+    <img class="hero-mark" src="/brand/mark.png" alt="" aria-hidden="true">
+    <div class="wrap">
+      <span class="eyebrow rv"><span class="pulse"></span>Three products live &middot; Built in Lagos, Nigeria</span>
+      <h1 class="rv d1">We build the systems that <span class="grad">watch your blind spots.</span></h1>
+      <div class="rotator rv d2" aria-live="polite"><span>AI that</span> <b id="rot">guards your trading discipline.</b><span class="caret"></span></div>
+      <div class="actions rv d3">
+        <a href="#products" class="btn btn-primary">See what we've built <span class="arr">&rarr;</span></a>
         <a href="#contact" class="btn btn-ghost">Talk to us</a>
       </div>
-      <div class="locale"><span class="dot"></span> Building from Lagos, Nigeria</div>
+      <div class="hero-stats rv d3">
+        <div><strong>3</strong><span>products live</span></div>
+        <div><strong>24/7</strong><span>always watching</span></div>
+        <div><strong>&#8358;0</strong><span>of your money held, ever</span></div>
+      </div>
     </div>
+    <a class="scroll-cue" href="#products" aria-label="Scroll to products"></a>
+  </div>
 
-    <div class="signal">
-      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet">
-        <line class="rail" x1="20" y1="60" x2="20" y2="200"></line>
-        <line class="rail" x1="380" y1="60" x2="380" y2="200"></line>
-        <path class="signal-line" d="M 20 130 L 90 130 L 115 60 L 150 200 L 180 40 L 210 220 L 245 130 L 300 130 L 320 100 L 340 130 L 380 130"></path>
-      </svg>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Never holds your money</span><span class="ticker-item">Built in Lagos, Nigeria</span><span class="ticker-item">CAC registered &middot; BN 9784117</span><span class="ticker-item">AI that watches 24/7</span><span class="ticker-item">Simple, never complicated</span><span class="ticker-item">30 days free on Sentinel and VEKA</span><span class="ticker-item">Light on battery and data</span><span class="ticker-item">Honest AI: says so when it doesn’t know</span><span class="ticker-item">Never holds your money</span><span class="ticker-item">Built in Lagos, Nigeria</span><span class="ticker-item">CAC registered &middot; BN 9784117</span><span class="ticker-item">AI that watches 24/7</span><span class="ticker-item">Simple, never complicated</span><span class="ticker-item">30 days free on Sentinel and VEKA</span><span class="ticker-item">Light on battery and data</span><span class="ticker-item">Honest AI: says so when it doesn’t know</span>
     </div>
   </div>
 
-  <section id="about">
-    <div class="head"><h2>Why this exists</h2></div>
-    <div class="about-grid">
-      <p>Most people building wealth or running a business here do it without a safety net — no one watching the trade that's about to go wrong, no one catching the customer message that slips through at 11pm. TheDaveka builds the AI layer that does. We're registered and based in Lagos, working with one direction: give people and businesses an intelligence that never stops watching, so they can focus on the decision that actually needs them.</p>
-      <dl class="facts">
-        <div><dt>Company</dt><dd>TheDaveka Technologies</dd></div>
-        <div><dt>Registered</dt><dd>Corporate Affairs Commission, Nigeria &middot; BN 9784117</dd></div>
-        <div><dt>Founder &amp; CEO</dt><dd>David Igbeka</dd></div>
-        <div><dt>Address</dt><dd>18, Ologolo via Baruwa Road, Lekki, Lagos</dd></div>
-        <div><dt>Focus</dt><dd>AI agents for wealth &amp; business operations</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <section id="products">
-    <div class="head">
-      <h2>What we're building</h2>
-      <p>Three products live, more on the way.</p>
-    </div>
-
-    <div class="product-list">
-      <div class="product">
-        <div class="name">The Sentinel <span class="status live">Live</span></div>
-        <div class="desc">A discipline tool for traders: an emotional circuit-breaker. You set your limits when you're calm, and Sentinel holds you to them when emotions run high. It connects to your own exchange or broker account, <strong style="color:var(--text)">never holds your money and can't withdraw it</strong>. Its <strong style="color:var(--text)">Discipline Score</strong> turns your rule-keeping into a verified record you can share with prop firms and mentors, without showing your balance or profits.
-          <span class="meta">Starter, Pro and Discipline plans &middot; from &#8358;12,000 / $9 a month &middot; 30 days free, no card needed</span>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker rv">What we've built</div>
+          <h2 class="rv d1">Quiet intelligence for money, business and mind.</h2>
         </div>
-        <div class="action">
-          <a class="btn btn-primary btn-small" href="/app">Open Sentinel &rarr;</a>
-          <button class="btn btn-ghost btn-small" onclick="document.getElementById('sentinel-modal').classList.add('open'); document.body.style.overflow='hidden';">About</button>
-        </div>
+        <p class="rv d2">Three products live, one on the way. Each one does a single job well, and stays out of your way.</p>
       </div>
 
-      <div class="product">
-        <div class="name">VEKA <span class="status live">Live</span></div>
-        <div class="desc">An AI receptionist for your business on WhatsApp. It answers customers' questions about your services, prices and opening hours, books, moves and cancels appointments, and sends reminders, day and night.
-          <span class="meta">VEKA Assistant &#8358;10,000 and VEKA Business &#8358;20,000 a month &middot; 30 days free &middot; invite-only pilot</span>
-        </div>
-        <div class="action">
-          <a class="btn btn-primary btn-small" href="https://veka.thedaveka.com">Open VEKA &rarr;</a>
-          <a class="btn btn-ghost btn-small" href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20try%20VEKA%20for%20my%20business" target="_blank" rel="noopener">See it live on WhatsApp</a>
-        </div>
-      </div>
+      <div class="bento">
 
-      <div class="product">
-        <div class="name">TheDaveka Quotes <span class="status live">Android</span></div>
-        <div class="desc">Calm quotes on your wallpaper and screensaver. Quotes type in, carve into wood or settle on paper over slowly changing scenes, and use very little battery.
-          <span class="meta">Free &middot; Premium &#8358;500 a month or &#8358;2,500 for 6 months &middot; Google Play coming soon</span>
-        </div>
-        <div class="action">
-          <a class="btn btn-primary btn-small" href="/quotes">Download for Android &rarr;</a>
-          <a class="btn btn-ghost btn-small" href="/quotes-privacy">Privacy</a>
-        </div>
-      </div>
+        <article class="card c-sentinel rv">
+          <div class="card-body">
+            <span class="tag live">Live</span>
+            <h3>The Sentinel</h3>
+            <p class="lead">An emotional circuit-breaker for traders. You set your limits while you're calm; Sentinel holds you to them when fear or greed take over. It connects to your own exchange or broker account, <strong>never holds your money and can't withdraw it</strong>. Its <strong>Discipline Score</strong> turns your rule-keeping into a verified record for prop firms and mentors, without showing your balance or profits.</p>
+            <div class="meta">Starter, Pro and Discipline plans &middot; from &#8358;12,000 / $9 a month &middot; 30 days free, no card needed</div>
+            <div class="row">
+              <a class="btn btn-primary btn-small" href="/app">Open Sentinel <span class="arr">&rarr;</span></a>
+              <button class="btn btn-ghost btn-small" onclick="openModal()">How it works</button>
+            </div>
+          </div>
+          <div class="mock" id="sentMock">
+            <span class="ill">Illustration</span>
+            <div class="trade"><div><div class="t1" id="tAmt">Buy BTC &middot; &#8358;250,000</div><div class="t2">Checked against your rules, 1:07 am</div></div></div>
+            <div class="limit">
+              <div class="lbl"><span>Per-trade limit</span><span>&#8358;100,000</span></div>
+              <div class="meter"><i id="tBar"></i><span class="cap"></span></div>
+            </div>
+            <div class="verdict hold" id="tVerdict">&#9888; Held: this trade is 2.5&times; your limit. Decide in the morning.</div>
+            <div class="score">
+              <svg class="ring" viewBox="0 0 58 58"><circle class="bgc" cx="29" cy="29" r="25"/><circle class="fg" id="ring" cx="29" cy="29" r="25"/></svg>
+              <div><b>Discipline Score <span id="scoreN">0</span>/100</b><small>Rule-keeping only &middot; never balances or profits</small></div>
+            </div>
+          </div>
+        </article>
 
-      <div class="product dim">
-        <div class="name">The Stream <span class="status soon">Coming soon</span></div>
-        <div class="desc">Our next system. Details soon.</div>
-        <div class="action"></div>
+        <article class="card c-veka rv d1">
+          <div class="card-body">
+            <span class="tag live">Live</span>
+            <h3>VEKA</h3>
+            <p class="lead">An AI receptionist for your business. Customers tap <strong>&ldquo;Chat with your business&rdquo;</strong> on your VEKA page and get answers on services, prices and opening hours, book a time or ask for a call back, day and night. VEKA learns from the questions you answer.</p>
+            <div class="meta">VEKA Assistant &#8358;10,000 and VEKA Business &#8358;20,000 a month &middot; 30 days free &middot; WhatsApp connection awaiting Meta approval</div>
+            <div class="row">
+              <a class="btn btn-primary btn-small" href="https://veka.thedaveka.com">Open VEKA <span class="arr">&rarr;</span></a>
+              <a class="btn btn-ghost btn-small" href="https://veka.thedaveka.com/b/thedaveka-technologies">Try the chat</a>
+            </div>
+          </div>
+          <div class="chat" id="chatMock">
+            <div class="chat-top"><span class="av">V</span><div>Chat with Demo Salon<small>VEKA assistant &middot; replies in seconds</small></div></div>
+            <div class="msgs" id="msgs">
+              <div class="msg me">Are you open on Sunday?</div>
+              <div class="msg bot">Yes! Sunday 12pm&ndash;6pm. Want me to find you a free time?</div>
+              <div class="msg me">Yes, around 3pm</div>
+              <div class="msg bot">3:00pm is free for a Wash &amp; style. Tap &ldquo;Book this time&rdquo; to confirm.</div>
+              <div class="typing" id="typing"><i></i><i></i><i></i></div>
+            </div>
+            <div class="chips"><span>Prices</span><span>Opening hours</span><span>Location</span><span>Book a time</span><span>Call me back</span></div>
+          </div>
+        </article>
+
+        <article class="card c-quotes rv">
+          <div class="card-body">
+            <span class="tag live">Android</span>
+            <h3>TheDaveka Quotes</h3>
+            <p class="lead">Calm quotes on your wallpaper and screensaver. Quotes type in, carve into wood or settle on paper over slowly changing scenes, and use very little battery.</p>
+            <div class="styles"><span>Sunset scenes</span><span>Wood carving</span><span>Paper &amp; ink</span><span>Live mode</span></div>
+            <div class="meta">Free &middot; Premium &#8358;500 a month or &#8358;2,500 for 6 months &middot; Google Play coming soon</div>
+            <div class="row">
+              <a class="btn btn-primary btn-small" href="/quotes">Download for Android <span class="arr">&rarr;</span></a>
+              <a class="btn btn-ghost btn-small" href="/quotes-privacy">Privacy</a>
+            </div>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="glow"></div><svg viewBox="0 0 200 400" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M0 292 Q80 236 200 282 L200 400 L0 400Z" fill="#1b2a49"/><path d="M0 330 Q120 296 200 334 L200 400 L0 400Z" fill="#14213d"/></svg><div class="notch"></div>
+              <div class="qbox"><p id="qText"></p><small id="qSrc">&mdash; STOIC &middot; SENECA</small><span class="pill">&#9881; Settings</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card c-stream rv d1">
+          <div class="card-body">
+            <span class="tag soon">Coming soon</span>
+            <h3>The Stream</h3>
+            <p class="lead">Our next system. Details soon.</p>
+          </div>
+          <div class="bars" aria-hidden="true"><i style="animation-delay:0.00s"></i><i style="animation-delay:0.13s"></i><i style="animation-delay:0.26s"></i><i style="animation-delay:0.39s"></i><i style="animation-delay:0.52s"></i><i style="animation-delay:0.65s"></i><i style="animation-delay:0.78s"></i><i style="animation-delay:0.91s"></i><i style="animation-delay:1.04s"></i><i style="animation-delay:1.17s"></i><i style="animation-delay:1.30s"></i><i style="animation-delay:1.43s"></i><i style="animation-delay:1.56s"></i><i style="animation-delay:0.09s"></i><i style="animation-delay:0.22s"></i><i style="animation-delay:0.35s"></i><i style="animation-delay:0.48s"></i><i style="animation-delay:0.61s"></i><i style="animation-delay:0.74s"></i><i style="animation-delay:0.87s"></i><i style="animation-delay:1.00s"></i><i style="animation-delay:1.13s"></i></div>
+        </article>
+
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="head"><h2>Get in touch</h2></div>
-    <div class="contact-grid">
-      <p>Questions about Sentinel, VEKA, a partnership, or anything else? The fastest way is to <a href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20know%20more%20about%20TheDaveka" target="_blank" rel="noopener">talk to VEKA on WhatsApp</a>, our own AI assistant, any time of day. If it can't answer, the team follows up. You can also reach us directly: we're a small team in Lagos and read everything that comes in.</p>
-      <ul class="contact-list">
-        <li><span class="label">Address</span><span class="value">18, Ologolo via Baruwa Road, Lekki, Lagos</span></li>
-        <li><span class="label">WhatsApp (VEKA)</span><a class="value" href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20know%20more%20about%20TheDaveka" target="_blank" rel="noopener">0707 486 0000</a></li>
-        <li><span class="label">Phone</span><a class="value" href="tel:+2348081088007">0808 108 8007</a></li>
-        <li><span class="label">Email</span><a class="value" href="mailto:hello@thedaveka.com">hello@thedaveka.com</a></li>
-        <li><span class="label">Customer support</span><a class="value" href="mailto:support@thedaveka.com">support@thedaveka.com</a></li>
-        <li><span class="label">Instagram</span><a class="value" href="https://instagram.com/Davekacompany" target="_blank" rel="noopener">@Davekacompany</a></li>
-        <li><span class="label">Facebook</span><a class="value" href="https://facebook.com/Daveka" target="_blank" rel="noopener">Daveka</a></li>
-      </ul>
+  <section id="principles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker rv">How we build</div>
+          <h2 class="rv d1">Four rules every product keeps.</h2>
+        </div>
+        <p class="rv d2">Not slogans: they're written into how the software works.</p>
+      </div>
+      <div class="principles">
+        <div class="pr rv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h4>Your money never touches us</h4>
+          <p>We make software. We don't hold deposits, manage funds or move money out of your accounts.</p>
+        </div>
+        <div class="pr rv d1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></div>
+          <h4>Simple, never complicated</h4>
+          <p>One clear job per product, set up in minutes. If it needs a manual, we haven't finished it.</p>
+        </div>
+        <div class="pr rv d2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h4>Light by design</h4>
+          <p>Low on battery, data and running costs, so our prices stay fair and your phone stays fast.</p>
+        </div>
+        <div class="pr rv d3">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></div>
+          <h4>Honest AI</h4>
+          <p>Our AI answers from your rules and your facts. When it doesn't know, it says so instead of guessing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="kicker rv">Why this exists</div>
+      <div class="about" style="margin-top:28px">
+        <div>
+          <p class="big rv d1">Most people building wealth or running a business here do it <em>without a safety net</em>: no one watching the trade that's about to go wrong, no one catching the customer message that slips through at 11pm.</p>
+          <p class="more rv d2">TheDaveka builds the AI layer that does. We're registered and based in Lagos, working with one direction: give people and businesses an intelligence that never stops watching, so they can focus on the decision that actually needs them.</p>
+        </div>
+        <div class="rv d2">
+          <div class="mark"><img src="/brand/profile-640.jpg" alt="TheDaveka logo" width="64" height="64"><div><strong class="display" style="font-size:19px">TheDaveka Technologies</strong><div style="font-size:13px;color:var(--text-faint)">AI systems that watch what matters</div></div></div>
+          <dl class="facts">
+            <div><dt>Registered</dt><dd>Corporate Affairs Commission, Nigeria &middot; BN 9784117</dd></div>
+            <div><dt>Founder &amp; CEO</dt><dd>David Igbeka</dd></div>
+            <div><dt>Address</dt><dd>18, Ologolo via Baruwa Road, Lekki, Lagos</dd></div>
+            <div><dt>Focus</dt><dd>AI agents for wealth &amp; business operations</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="faq">
-    <div class="head">
-      <h2>Frequently asked questions</h2>
-      <p>Straight answers about TheDaveka and our products. Can't find yours? Email support@thedaveka.com.</p>
-    </div>
-
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker rv">FAQ</div>
+          <h2 class="rv d1">Straight answers.</h2>
+        </div>
+        <p class="rv d2">About TheDaveka and our products. Can't find yours? Email support@thedaveka.com.</p>
+      </div>
     <div class="faq-tabs" role="tablist">
       <button class="faq-tab on" data-tab="faq-sentinel">The Sentinel</button>
       <button class="faq-tab" data-tab="faq-billing">Plans &amp; billing</button>
@@ -375,15 +573,15 @@
 
     <div class="faq-group" id="faq-veka">
       <details open><summary>What is VEKA?</summary>
-        <p>VEKA is an AI receptionist that works on your business's WhatsApp. It answers customers' questions about your services, prices and opening hours, books, moves and cancels appointments, and sends reminders, day and night. Want to see it? <a href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20know%20more%20about%20TheDaveka" target="_blank" rel="noopener">Message VEKA on 0707 486 0000</a>: it answers TheDaveka's own enquiries.</p></details>
+        <p>VEKA is an AI receptionist for your business. Customers chat with it on your VEKA page (&ldquo;Chat with your business&rdquo;) and it answers questions about your services, prices and opening hours, books, moves and cancels appointments, takes call-back requests and sends reminders, day and night. Connecting VEKA to your business's own WhatsApp number is awaiting Meta's approval. Want to see it? <a href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20know%20more%20about%20TheDaveka" target="_blank" rel="noopener">Message VEKA on 0707 486 0000</a>: it answers TheDaveka's own enquiries.</p></details>
       <details><summary>Do I need a new phone number?</summary>
-        <p>No. In most cases you connect the WhatsApp Business number you already use, from Settings in your VEKA dashboard, in a few clicks through Meta's official sign-in. You can keep using the WhatsApp Business app on your phone.</p></details>
+        <p>No. Your customers reach VEKA through your VEKA page link, which you can share anywhere. Once Meta approves our WhatsApp connection, you'll be able to connect the WhatsApp Business number you already use, from Settings in your VEKA dashboard.</p></details>
       <details><summary>Will VEKA make things up?</summary>
         <p>VEKA answers only from what you give it: your business details, services and prices, opening hours, booking rules and your own notes (FAQs, policies, offers). If it doesn't know, it says the team will confirm instead of guessing.</p></details>
       <details><summary>How much does VEKA cost?</summary>
         <p>VEKA Assistant is &#8358;10,000 a month and VEKA Business &#8358;20,000 a month, after a 30-day free trial. Set-up and annual packages are quoted in writing before payment. Cancel anytime from Plan &amp; billing.</p></details>
       <details><summary>Is my customers' information safe?</summary>
-        <p>VEKA uses the official WhatsApp Business Platform from Meta, encrypts the connection key it stores for your number, hides phone numbers and similar details before the AI sees a message, and never asks customers for personal details. Each business only sees its own customers.</p></details>
+        <p>VEKA hides phone numbers and similar details before the AI sees a message, encrypts the phone numbers customers leave for a call back, and never asks customers for sensitive personal details. For WhatsApp it will use Meta's official WhatsApp Business Platform. Each business only sees its own customers.</p></details>
       <details><summary>How do I start?</summary>
         <p>VEKA is in an invite-only pilot. <a href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20try%20VEKA%20for%20my%20business" target="_blank" rel="noopener">Message VEKA on WhatsApp</a> or email hello@thedaveka.com with your business name, and we'll send you an invite.</p></details>
     </div>
@@ -396,21 +594,56 @@
       <details><summary>How do I contact you?</summary>
         <p>Email support@thedaveka.com for help with Sentinel, or hello@thedaveka.com for anything else. Call 0808 108 8007, or write to 18, Ologolo via Baruwa Road, Lekki, Lagos.</p></details>
     </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-panel rv">
+        <div>
+          <div class="kicker">Get in touch</div>
+          <h2 style="margin-top:16px">Let's build what watches your blind spots.</h2>
+          <p>Questions about Sentinel, VEKA, a partnership, or anything else? The fastest way is to <a href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20know%20more%20about%20TheDaveka" target="_blank" rel="noopener">talk to VEKA on WhatsApp</a>, our own AI assistant, any time of day. If it can't answer, the team follows up. We're a small team in Lagos and read everything that comes in.</p>
+          <div class="actions" style="margin-top:28px">
+            <a class="btn btn-primary" href="mailto:hello@thedaveka.com">Email us <span class="arr">&rarr;</span></a>
+            <a class="btn btn-ghost" href="tel:+2348081088007">Call 0808 108 8007</a>
+          </div>
+        </div>
+        <ul class="contact-list">
+          <li><span class="label">Address</span><span class="value">18, Ologolo via Baruwa Road, Lekki, Lagos</span></li>
+          <li><span class="label">WhatsApp (VEKA)</span><a class="value" href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20know%20more%20about%20TheDaveka" target="_blank" rel="noopener">0707 486 0000</a></li>
+          <li><span class="label">Phone</span><a class="value" href="tel:+2348081088007">0808 108 8007</a></li>
+          <li><span class="label">Email</span><a class="value" href="mailto:hello@thedaveka.com">hello@thedaveka.com</a></li>
+          <li><span class="label">Customer support</span><a class="value" href="mailto:support@thedaveka.com">support@thedaveka.com</a></li>
+          <li><span class="label">Instagram</span><a class="value" href="https://instagram.com/Davekacompany" target="_blank" rel="noopener">@Davekacompany</a></li>
+          <li><span class="label">Facebook</span><a class="value" href="https://facebook.com/Daveka" target="_blank" rel="noopener">Daveka</a></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <span class="footer-brand">&copy; 2026 TheDaveka Technologies</span>
-    <span class="footer-links"><a href="/tools/risk-calculator">Risk calculator</a><a href="/guides/revenge-trading">Trading guides</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/risk">Risk disclosure</a><a href="/refunds">Refunds</a><a href="/payments">Payments &amp; delivery</a><span>CAC BN 9784117 &middot; Lagos</span></span>
+    <div class="foot">
+      <div>
+        <a href="#top" class="wordmark" style="padding:0"><img src="/brand/profile-640.jpg" alt="" width="28" height="28"><span class="wm">The<span>Daveka</span></span></a>
+        <p>AI systems that guard your money and run your business. Built in Lagos, Nigeria.</p>
+      </div>
+      <div><h5>Products</h5><a href="/app">The Sentinel</a><a href="https://veka.thedaveka.com">VEKA</a><a href="/quotes">TheDaveka Quotes</a></div>
+      <div><h5>Free tools</h5><a href="/tools/risk-calculator">Risk calculator</a><a href="/guides/revenge-trading">Trading guides</a></div>
+      <div><h5>Legal</h5><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/risk">Risk disclosure</a><a href="/refunds">Refunds</a><a href="/payments">Payments &amp; delivery</a></div>
+    </div>
+    <div class="base"><span>&copy; 2026 TheDaveka Technologies</span><span>CAC BN 9784117 &middot; Lekki, Lagos</span></div>
   </div>
 </footer>
 
 <!-- Sentinel About Modal -->
-<div class="modal-overlay" id="sentinel-modal" onclick="if(event.target===this){this.classList.remove('open'); document.body.style.overflow='';}">
+<div class="modal-overlay" id="sentinel-modal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
-    <button class="modal-close" aria-label="Close" onclick="document.getElementById('sentinel-modal').classList.remove('open'); document.body.style.overflow='';">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button>
     <span class="status live">Live</span>
     <h3>The Sentinel</h3>
     <p class="sub">A discipline tool for traders, built to catch the moves your emotions would make for you.</p>
@@ -462,16 +695,127 @@
   </div>
 </div>
 
+
 <a class="wa-float" href="https://wa.me/2347074860000?text=Hi%20VEKA%2C%20I%27d%20like%20to%20know%20more%20about%20TheDaveka" target="_blank" rel="noopener" aria-label="Talk to VEKA, our AI assistant, on WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
   <span>Talk to VEKA<small>Our AI assistant on WhatsApp</small></span>
 </a>
 
 <script>
-document.querySelectorAll('.faq-tab').forEach(function(b){b.addEventListener('click',function(){
-  document.querySelectorAll('.faq-tab').forEach(function(x){x.classList.toggle('on',x===b)});
-  document.querySelectorAll('.faq-group').forEach(function(g){g.classList.toggle('on',g.id===b.dataset.tab)});
-});});
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* header */
+  var bar = document.getElementById('bar');
+  function onScroll(){ bar.classList.toggle('scrolled', window.scrollY > 20); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* modal */
+  var modal = document.getElementById('sentinel-modal');
+  window.openModal = function(){ modal.classList.add('open'); document.body.style.overflow='hidden'; };
+  window.closeModal = function(){ modal.classList.remove('open'); document.body.style.overflow=''; };
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+  /* FAQ tabs */
+  document.querySelectorAll('.faq-tab').forEach(function(b){ b.addEventListener('click', function(){
+    document.querySelectorAll('.faq-tab').forEach(function(x){ x.classList.toggle('on', x===b); });
+    document.querySelectorAll('.faq-group').forEach(function(g){ g.classList.toggle('on', g.id===b.dataset.tab); });
+  }); });
+
+  /* card spotlight */
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove', function(e){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  });
+
+  /* reveal + one-shot demos */
+  var demos = {
+    sentMock: function(){
+      var bar=document.getElementById('tBar'), v=document.getElementById('tVerdict'), ring=document.getElementById('ring'), n=document.getElementById('scoreN');
+      setTimeout(function(){ bar.style.width='100%'; bar.style.background='linear-gradient(90deg,#2f6bff,#ff6b5e)'; }, 200);
+      setTimeout(function(){ v.classList.add('show'); }, 1500);
+      setTimeout(function(){
+        var target=92; ring.style.strokeDashoffset = 157*(1-target/100);
+        var t0=performance.now(); (function step(t){ var k=Math.min(1,(t-t0)/1600); n.textContent=Math.round(target*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); })(t0);
+      }, 2000);
+    },
+    chatMock: function(){
+      var m=[].slice.call(document.querySelectorAll('#msgs .msg')), ty=document.getElementById('typing'), d=300;
+      m.forEach(function(el,i){
+        if(el.classList.contains('bot')){ setTimeout(function(){ ty.classList.add('show'); el.parentNode.insertBefore(ty, el); }, d); d+=900; }
+        setTimeout(function(){ ty.classList.remove('show'); el.classList.add('show'); }, d); d+=700;
+      });
+    }
+  };
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add('in');
+      var id=e.target.id; if(demos[id]){ demos[id](); delete demos[id]; }
+      io.unobserve(e.target); });
+  }, {threshold:.18}) : null;
+  document.querySelectorAll('.rv,#sentMock,#chatMock').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+  if(!io || reduce){ Object.keys(demos).forEach(function(k){ demos[k](); }); demos={}; }
+
+  /* hero rotator */
+  var lines=['guards your trading discipline.','answers your customers at 11pm.','brings calm to your screen.','never holds your money.'];
+  var rot=document.getElementById('rot'), li=0;
+  if(!reduce){
+    setInterval(function(){
+      var target=lines[li=(li+1)%lines.length], cur=rot.textContent;
+      var i=cur.length; (function del(){ if(i>0){ rot.textContent=cur.slice(0,--i); setTimeout(del,18); } else { var j=0; (function add(){ rot.textContent=target.slice(0,++j); if(j<target.length) setTimeout(add,32); })(); } })();
+    }, 3800);
+  }
+
+  /* quotes phone: typed quotes */
+  var quotes=[['We suffer more often in imagination than in reality.','STOIC · SENECA'],['A gentle answer turns away wrath.','BIBLE · PROVERBS 15:1'],['The impediment to action advances action. What stands in the way becomes the way.','STOIC · MARCUS AURELIUS']];
+  var qT=document.getElementById('qText'), qS=document.getElementById('qSrc'), qi=0;
+  function typeQuote(){
+    var q=quotes[qi], s='“'+q[0]+'”', k=0; qS.textContent='— '+q[1];
+    if(reduce){ qT.textContent=s; return; }
+    (function t(){ qT.textContent=s.slice(0,++k); if(k<s.length) setTimeout(t,45); else setTimeout(function(){ var m=s.length; (function e(){ qT.textContent=s.slice(0,--m); if(m>0) setTimeout(e,14); else { qi=(qi+1)%quotes.length; setTimeout(typeQuote,500); } })(); },3600); })();
+  }
+  typeQuote();
+
+  /* hero network: echoes the hexagon-and-nodes logo; pauses when off-screen */
+  var cv=document.getElementById('net'), ctx=cv.getContext('2d'), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2), pts=[], mouse={x:-1e4,y:-1e4}, running=false, raf=0, pulses=[];
+  function size(){
+    var r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(90, W*H/16000)); pts=[];
+    for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.6,big:Math.random()<.08});
+  }
+  function hex(x,y,s,a){ ctx.beginPath(); for(var i=0;i<6;i++){ var t=Math.PI/3*i+Math.PI/6; ctx[i?'lineTo':'moveTo'](x+s*Math.cos(t),y+s*Math.sin(t)); } ctx.closePath(); ctx.strokeStyle='rgba(111,168,255,'+a+')'; ctx.stroke(); }
+  var LINK=140;
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    /* faint large hexagon, right side */
+    ctx.lineWidth=1; var hx=W>860?W*.78:W*.5, hy=H*.42, hs=Math.min(W,H)*.32;
+    hex(hx,hy,hs,.10); hex(hx,hy,hs*.72,.06);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i]; p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
+      var dx=mouse.x-p.x, dy=mouse.y-p.y, dm=dx*dx+dy*dy; if(dm<32000){ p.x+=dx*.004; p.y+=dy*.004; }
+    }
+    for(i=0;i<pts.length;i++){
+      for(var j=i+1;j<pts.length;j++){
+        var a=pts[i], b=pts[j], ddx=a.x-b.x, ddy=a.y-b.y, d=ddx*ddx+ddy*ddy;
+        if(d<LINK*LINK){ var al=(1-Math.sqrt(d)/LINK)*.32; ctx.strokeStyle='rgba(111,168,255,'+al+')'; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+    }
+    for(i=0;i<pts.length;i++){ var q=pts[i]; ctx.fillStyle=q.big?'rgba(111,168,255,.95)':'rgba(185,211,255,.7)'; ctx.beginPath(); ctx.arc(q.x,q.y,q.big?q.r+1.8:q.r,0,6.283); ctx.fill(); if(q.big){ ctx.strokeStyle='rgba(111,168,255,.25)'; ctx.beginPath(); ctx.arc(q.x,q.y,q.r+7,0,6.283); ctx.stroke(); } }
+    /* travelling signal pulses between linked nodes */
+    if(Math.random()<.04 && pulses.length<6){ var s=pts[(Math.random()*pts.length)|0], best=null, bd=1e9; for(i=0;i<pts.length;i++){ var o=pts[i]; if(o===s) continue; var e=(o.x-s.x)*(o.x-s.x)+(o.y-s.y)*(o.y-s.y); if(e<LINK*LINK && e<bd){bd=e;best=o;} } if(best) pulses.push({a:s,b:best,t:0}); }
+    for(i=pulses.length-1;i>=0;i--){ var u=pulses[i]; u.t+=.02; if(u.t>=1){ pulses.splice(i,1); continue; } var px=u.a.x+(u.b.x-u.a.x)*u.t, py=u.a.y+(u.b.y-u.a.y)*u.t; var g=ctx.createRadialGradient(px,py,0,px,py,10); g.addColorStop(0,'rgba(255,176,32,.9)'); g.addColorStop(1,'rgba(255,176,32,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(px,py,10,0,6.283); ctx.fill(); }
+    if(running) raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(!running && !document.hidden){ running=true; raf=requestAnimationFrame(frame); } }
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+  size(); if(reduce){ frame(); } else {
+    var hero=document.querySelector('.hero');
+    new IntersectionObserver(function(es){ es[0].isIntersecting ? start() : stop(); }).observe(hero);
+    document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+    hero.addEventListener('pointermove', function(e){ var r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
+    hero.addEventListener('pointerleave', function(){ mouse.x=mouse.y=-1e4; });
+  }
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(function(){ size(); if(reduce) frame(); },150); });
+})();
 </script>
 </body>
 </html>
