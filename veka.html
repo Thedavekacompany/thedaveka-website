@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VEKA: online booking and ordering for Lagos businesses | TheDaveka</title>
-<meta name="description" content="VEKA gives salons, barbers, clinics, food spots and event organisers in Lagos a booking page, one calendar and an assistant that answers customers. Free for 30 days.">
+<title>VEKA: online booking and ordering for businesses | TheDaveka</title>
+<meta name="description" content="VEKA gives salons, barbers, clinics, food spots and event organisers a booking page, one calendar and an assistant that answers customers. Free for 30 days.">
 <link rel="canonical" href="https://www.thedaveka.com/veka">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +18,8 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-sy
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 480px at 82% -8%,rgba(47,107,255,.14),transparent 60%)}
 a{color:var(--blue2)}
 h1,h2,h3,.wordmark{font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
-header,main,footer{position:relative;max-width:760px;margin:0 auto;padding:0 22px}
+#pulse{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;gap:12px;flex-wrap:wrap}
 .wordmark{font-size:19px;font-weight:600;color:var(--text);text-decoration:none}.wordmark span{color:var(--blue2)}
 header nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px}
@@ -48,6 +49,7 @@ footer a{color:var(--muted);margin-right:14px;text-decoration:none}
 </style>
 </head>
 <body>
+<canvas id="pulse" aria-hidden="true"></canvas>
 <header>
   <a href="/" class="wordmark">The<span>Daveka</span></a>
   <nav><a href="/">Home</a><a href="/#faq">FAQ</a></nav>
@@ -59,11 +61,11 @@ footer a{color:var(--muted);margin-right:14px;text-decoration:none}
 <div class="cta"><p><strong>Free for 30 days.</strong> Set up in about 15 minutes. No card needed.</p><a class="btn" href="https://veka.thedaveka.com/register">Start free</a></div>
 <h2>Choose your business</h2>
 <div class="feat">
-<div><b><a href="/veka/salons-lagos" style="color:var(--text);text-decoration:none">Salons &rarr;</a></b>Let clients book braids, wigs, nails and styling slots at any hour.</div>
-<div><b><a href="/veka/barbers-lagos" style="color:var(--text);text-decoration:none">Barbers &rarr;</a></b>Stop the queue.</div>
-<div><b><a href="/veka/clinics-lagos" style="color:var(--text);text-decoration:none">Clinics and dental practices &rarr;</a></b>Patients book check-ups and dental appointments online, see your doctors&#x27; free times and get email reminders.</div>
-<div><b><a href="/veka/restaurants-lagos" style="color:var(--text);text-decoration:none">Restaurants and food spots &rarr;</a></b>Customers order ahead from your menu, see when their food will be ready and pick it up.</div>
-<div><b><a href="/veka/event-tickets-lagos" style="color:var(--text);text-decoration:none">Event organisers &rarr;</a></b>Guests book tickets for your show, party or workshop, and you check them in at the door by scanning their QR code.</div>
+<div><b><a href="/veka/salons" style="color:var(--text);text-decoration:none">Salons &rarr;</a></b>Let clients book braids, wigs, nails and styling slots at any hour.</div>
+<div><b><a href="/veka/barbers" style="color:var(--text);text-decoration:none">Barbers &rarr;</a></b>Stop the queue.</div>
+<div><b><a href="/veka/clinics" style="color:var(--text);text-decoration:none">Clinics and dental practices &rarr;</a></b>Patients book check-ups and dental appointments online, see your doctors&#x27; free times and get email reminders.</div>
+<div><b><a href="/veka/restaurants" style="color:var(--text);text-decoration:none">Restaurants and food spots &rarr;</a></b>Customers order ahead from your menu, see when their food will be ready and pick it up.</div>
+<div><b><a href="/veka/event-tickets" style="color:var(--text);text-decoration:none">Event organisers &rarr;</a></b>Guests book tickets for your show, party or workshop, and you check them in at the door by scanning their QR code.</div>
 </div>
 <h2>What it costs</h2>
 <p>Free for 30 days, no card needed. After that, pick a monthly plan:</p>
@@ -78,5 +80,6 @@ footer a{color:var(--muted);margin-right:14px;text-decoration:none}
   <span>&copy; 2026 TheDaveka Technologies &middot; Lagos, Nigeria</span><br>
   <a href="/">Home</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
 </footer>
+<script src="/veka/pulse.js?v=1" defer></script>
 </body>
 </html>

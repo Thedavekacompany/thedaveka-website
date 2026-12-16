@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Appointment booking for clinics and dentists in Lagos | VEKA by TheDaveka</title>
-<meta name="description" content="Patients book check-ups and dental appointments online, see your doctors&#x27; free times and get email reminders. Simple appointment booking for Lagos clinics. Free for 30 days.">
-<link rel="canonical" href="https://www.thedaveka.com/veka/clinics-lagos">
-<meta property="og:title" content="Patients book appointments without calling your front desk">
-<meta property="og:description" content="Patients book check-ups and dental appointments online, see your doctors&#x27; free times and get email reminders. Simple appointment booking for Lagos clinics. Free for 30 days.">
-<meta property="og:url" content="https://www.thedaveka.com/veka/clinics-lagos">
+<title>Booking app for barbershops | VEKA by TheDaveka</title>
+<meta name="description" content="Stop the queue. Let customers book a barber and a time from your VEKA page, see your prices and get reminders. Built for barbershops. Free for 30 days.">
+<link rel="canonical" href="https://www.thedaveka.com/veka/barbers">
+<meta property="og:title" content="Turn the waiting bench into booked slots">
+<meta property="og:description" content="Stop the queue. Let customers book a barber and a time from your VEKA page, see your prices and get reminders. Built for barbershops. Free for 30 days.">
+<meta property="og:url" content="https://www.thedaveka.com/veka/barbers">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,7 +22,8 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-sy
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 480px at 82% -8%,rgba(47,107,255,.14),transparent 60%)}
 a{color:var(--blue2)}
 h1,h2,h3,.wordmark{font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
-header,main,footer{position:relative;max-width:760px;margin:0 auto;padding:0 22px}
+#pulse{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;gap:12px;flex-wrap:wrap}
 .wordmark{font-size:19px;font-weight:600;color:var(--text);text-decoration:none}.wordmark span{color:var(--blue2)}
 header nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px}
@@ -51,33 +52,34 @@ footer{border-top:1px solid var(--rule);margin-top:50px;padding-top:20px;padding
 footer a{color:var(--muted);margin-right:14px;text-decoration:none}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "VEKA", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "10000", "priceCurrency": "NGN"}, "publisher": {"@type": "Organization", "name": "TheDaveka Technologies", "url": "https://www.thedaveka.com/"}, "url": "https://www.thedaveka.com/veka/clinics-lagos"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is patient information kept private?", "acceptedAnswer": {"@type": "Answer", "text": "VEKA collects only a name and contact needed for the booking, keeps phone numbers encrypted, and deletes them 30 days after the appointment. It doesn't collect medical records."}}, {"@type": "Question", "name": "Does VEKA give medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. VEKA only answers questions about your services, prices, hours and free times, and books appointments. Anything medical is left to your team."}}, {"@type": "Question", "name": "Do my customers need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your VEKA page opens in any phone browser from a link or a QR code. Customers book in under a minute."}}, {"@type": "Question", "name": "Does VEKA work on WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Today customers book and chat on your VEKA page, and get email updates. Connecting VEKA to your business's WhatsApp is awaiting Meta's approval; we'll switch it on for you as soon as it's ready."}}, {"@type": "Question", "name": "How long does setup take?", "acceptedAnswer": {"@type": "Answer", "text": "Most businesses are live in about 15 minutes: add your services and prices, your opening hours, and share your link. We can also set it up with you."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "VEKA", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "10000", "priceCurrency": "NGN"}, "publisher": {"@type": "Organization", "name": "TheDaveka Technologies", "url": "https://www.thedaveka.com/"}, "url": "https://www.thedaveka.com/veka/barbers"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I still take walk-ins?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. VEKA only shows slots you leave open, and you can add walk-ins to the calendar yourself."}}, {"@type": "Question", "name": "Do my customers need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your VEKA page opens in any phone browser from a link or a QR code. Customers book in under a minute."}}, {"@type": "Question", "name": "Does VEKA work on WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Today customers book and chat on your VEKA page, and get email updates. Connecting VEKA to your business's WhatsApp is awaiting Meta's approval; we'll switch it on for you as soon as it's ready."}}, {"@type": "Question", "name": "How long does setup take?", "acceptedAnswer": {"@type": "Answer", "text": "Most businesses are live in about 15 minutes: add your services and prices, your opening hours, and share your link. We can also set it up with you."}}]}]}
 </script>
 </head>
 <body>
+<canvas id="pulse" aria-hidden="true"></canvas>
 <header>
   <a href="/" class="wordmark">The<span>Daveka</span></a>
   <nav><a href="/veka">VEKA</a><a href="/#faq">FAQ</a></nav>
 </header>
 <main>
-<div class="kicker">VEKA · Clinics and dental practices in Lagos</div>
-<h1>Patients book appointments without calling your front desk</h1>
-<p class="lede">Your receptionist can&#x27;t answer every call, and patients don&#x27;t want to wait on hold. VEKA gives your clinic or dental practice a page where patients book a time that works, and get a reminder before they come.</p>
+<div class="kicker">VEKA · Barbers</div>
+<h1>Turn the waiting bench into booked slots</h1>
+<p class="lede">Customers hate waiting two hours for a cut. VEKA lets them book a time and a barber from their phone, so they arrive when you&#x27;re ready and your chairs stay full.</p>
 <div class="cta"><p><strong>Free for 30 days.</strong> Set up in about 15 minutes. No card needed.</p><a class="btn" href="https://veka.thedaveka.com/register">Start free</a></div>
 <h2>Sound familiar?</h2>
 <ul>
-<li>Missed calls that turn into missed patients.</li>
-<li>No-shows because nobody reminded the patient.</li>
-<li>Front-desk staff spending the morning on &quot;what time do you open?&quot;.</li>
+<li>Saturday morning queues that send customers to the shop down the road.</li>
+<li>&quot;Is the barber around?&quot; calls while you&#x27;re mid-fade.</li>
+<li>No idea how many people are coming in this week.</li>
 </ul>
 <h2>What VEKA does for you</h2>
 <div class="feat">
-<div><b>Book by doctor or service</b>Patients choose the service (check-up, scaling and polishing, consultation) and, if you like, the doctor.</div>
-<div><b>Doctors stay private if you want</b>Show doctors by first name or a code like &quot;Doctor 1&quot;.</div>
-<div><b>Reminders</b>Patients who leave an email get a reminder before the appointment and an email if it changes.</div>
-<div><b>Chat with your clinic</b>Patients ask about opening hours, prices and free times on your page and get an answer straight away.</div>
-<div><b>Call-back requests</b>Patients who&#x27;d rather talk leave a call-back request for your team.</div>
-<div><b>Minimal personal data</b>VEKA keeps only what it needs to make the booking and deletes contact details 30 days after the appointment.</div>
+<div><b>Book a time, skip the queue</b>Customers pick a free slot and walk in at their time.</div>
+<div><b>Pick your barber</b>Each barber has their own free times. Regulars can book the person they trust.</div>
+<div><b>Prices up front</b>Haircut, beard, dye and kids&#x27; cuts with prices, so nobody argues at the chair.</div>
+<div><b>One calendar for the shop</b>See today, this week or the next three months at a glance.</div>
+<div><b>Chat with your shop</b>Your page answers questions about prices, hours and free times when you can&#x27;t pick up.</div>
+<div><b>QR poster for the door</b>Print it, stick it on the glass, and walk-ins can book their next cut on the spot.</div>
 </div>
 <h2>How it works</h2>
 <ol>
@@ -94,18 +96,18 @@ footer a{color:var(--muted);margin-right:14px;text-decoration:none}
 <p class="small">You can stop any time. Your customers never pay anything to use your page.</p>
 <div class="cta"><p><strong>Try it on your own business.</strong> If it doesn't save you time in 30 days, you've lost nothing.</p><a class="btn" href="https://veka.thedaveka.com/register">Start free</a></div>
 <h2>Questions</h2>
-<details><summary>Is patient information kept private?</summary><p>VEKA collects only a name and contact needed for the booking, keeps phone numbers encrypted, and deletes them 30 days after the appointment. It doesn&#x27;t collect medical records.</p></details>
-<details><summary>Does VEKA give medical advice?</summary><p>No. VEKA only answers questions about your services, prices, hours and free times, and books appointments. Anything medical is left to your team.</p></details>
+<details><summary>Can I still take walk-ins?</summary><p>Yes. VEKA only shows slots you leave open, and you can add walk-ins to the calendar yourself.</p></details>
 <details><summary>Do my customers need to download an app?</summary><p>No. Your VEKA page opens in any phone browser from a link or a QR code. Customers book in under a minute.</p></details>
 <details><summary>Does VEKA work on WhatsApp?</summary><p>Today customers book and chat on your VEKA page, and get email updates. Connecting VEKA to your business&#x27;s WhatsApp is awaiting Meta&#x27;s approval; we&#x27;ll switch it on for you as soon as it&#x27;s ready.</p></details>
 <details><summary>How long does setup take?</summary><p>Most businesses are live in about 15 minutes: add your services and prices, your opening hours, and share your link. We can also set it up with you.</p></details>
 <h2>VEKA for other businesses</h2>
-<p class="others"><a href="/veka/salons-lagos">Salons</a> <a href="/veka/barbers-lagos">Barbers</a> <a href="/veka/restaurants-lagos">Restaurants and food spots</a> <a href="/veka/event-tickets-lagos">Event organisers</a></p>
+<p class="others"><a href="/veka/salons">Salons</a> <a href="/veka/clinics">Clinics and dental practices</a> <a href="/veka/restaurants">Restaurants and food spots</a> <a href="/veka/event-tickets">Event organisers</a></p>
 <p class="small">Questions? Email <a href="mailto:hello@thedaveka.com">hello@thedaveka.com</a> or call 0808 108 8007.</p>
 </main>
 <footer>
   <span>&copy; 2026 TheDaveka Technologies &middot; Lagos, Nigeria</span><br>
   <a href="/">Home</a><a href="/veka">VEKA</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
 </footer>
+<script src="/veka/pulse.js?v=1" defer></script>
 </body>
 </html>

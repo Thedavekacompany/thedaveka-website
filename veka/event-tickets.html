@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Online booking for hair salons in Lagos | VEKA by TheDaveka</title>
-<meta name="description" content="Let clients book braids, wigs, nails and styling slots at any hour. VEKA gives your Lagos salon a booking page, a calendar and an assistant that answers questions. Free for 30 days.">
-<link rel="canonical" href="https://www.thedaveka.com/veka/salons-lagos">
-<meta property="og:title" content="Let clients book your salon while you&#x27;re busy with their hair">
-<meta property="og:description" content="Let clients book braids, wigs, nails and styling slots at any hour. VEKA gives your Lagos salon a booking page, a calendar and an assistant that answers questions. Free for 30 days.">
-<meta property="og:url" content="https://www.thedaveka.com/veka/salons-lagos">
+<title>Event tickets with QR check-in for events | VEKA by TheDaveka</title>
+<meta name="description" content="Guests book tickets for your show, party or workshop, and you check them in at the door by scanning their QR code. Simple event ticketing for organisers. Free for 30 days.">
+<link rel="canonical" href="https://www.thedaveka.com/veka/event-tickets">
+<meta property="og:title" content="Tickets with a QR code, checked in at the door">
+<meta property="og:description" content="Guests book tickets for your show, party or workshop, and you check them in at the door by scanning their QR code. Simple event ticketing for organisers. Free for 30 days.">
+<meta property="og:url" content="https://www.thedaveka.com/veka/event-tickets">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,7 +22,8 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-sy
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 480px at 82% -8%,rgba(47,107,255,.14),transparent 60%)}
 a{color:var(--blue2)}
 h1,h2,h3,.wordmark{font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
-header,main,footer{position:relative;max-width:760px;margin:0 auto;padding:0 22px}
+#pulse{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;gap:12px;flex-wrap:wrap}
 .wordmark{font-size:19px;font-weight:600;color:var(--text);text-decoration:none}.wordmark span{color:var(--blue2)}
 header nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px}
@@ -51,33 +52,34 @@ footer{border-top:1px solid var(--rule);margin-top:50px;padding-top:20px;padding
 footer a{color:var(--muted);margin-right:14px;text-decoration:none}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "VEKA", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "10000", "priceCurrency": "NGN"}, "publisher": {"@type": "Organization", "name": "TheDaveka Technologies", "url": "https://www.thedaveka.com/"}, "url": "https://www.thedaveka.com/veka/salons-lagos"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can clients choose a specific stylist?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add your stylists by first name (or a code if you prefer) and clients pick who they want and see only that person's free times."}}, {"@type": "Question", "name": "Do my customers need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your VEKA page opens in any phone browser from a link or a QR code. Customers book in under a minute."}}, {"@type": "Question", "name": "Does VEKA work on WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Today customers book and chat on your VEKA page, and get email updates. Connecting VEKA to your business's WhatsApp is awaiting Meta's approval; we'll switch it on for you as soon as it's ready."}}, {"@type": "Question", "name": "How long does setup take?", "acceptedAnswer": {"@type": "Answer", "text": "Most businesses are live in about 15 minutes: add your services and prices, your opening hours, and share your link. We can also set it up with you."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "VEKA", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "10000", "priceCurrency": "NGN"}, "publisher": {"@type": "Organization", "name": "TheDaveka Technologies", "url": "https://www.thedaveka.com/"}, "url": "https://www.thedaveka.com/veka/event-tickets"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a ticket be used twice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Once a QR ticket is scanned at the door it's marked as used."}}, {"@type": "Question", "name": "Do my customers need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your VEKA page opens in any phone browser from a link or a QR code. Customers book in under a minute."}}, {"@type": "Question", "name": "Does VEKA work on WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Today customers book and chat on your VEKA page, and get email updates. Connecting VEKA to your business's WhatsApp is awaiting Meta's approval; we'll switch it on for you as soon as it's ready."}}, {"@type": "Question", "name": "How long does setup take?", "acceptedAnswer": {"@type": "Answer", "text": "Most businesses are live in about 15 minutes: add your services and prices, your opening hours, and share your link. We can also set it up with you."}}]}]}
 </script>
 </head>
 <body>
+<canvas id="pulse" aria-hidden="true"></canvas>
 <header>
   <a href="/" class="wordmark">The<span>Daveka</span></a>
   <nav><a href="/veka">VEKA</a><a href="/#faq">FAQ</a></nav>
 </header>
 <main>
-<div class="kicker">VEKA · Salons in Lagos</div>
-<h1>Let clients book your salon while you&#x27;re busy with their hair</h1>
-<p class="lede">Your hands are full and your phone keeps ringing. VEKA gives your salon a booking page where clients see your services, prices and free times, and book themselves, even at midnight.</p>
+<div class="kicker">VEKA · Event organisers</div>
+<h1>Tickets with a QR code, checked in at the door</h1>
+<p class="lede">Guest lists on paper don&#x27;t survive a busy entrance. With VEKA, guests book their ticket on your event page and get a QR code that your team scans at the door.</p>
 <div class="cta"><p><strong>Free for 30 days.</strong> Set up in about 15 minutes. No card needed.</p><a class="btn" href="https://veka.thedaveka.com/register">Start free</a></div>
 <h2>Sound familiar?</h2>
 <ul>
-<li>A client DMs at 11pm asking &quot;are you free Saturday?&quot; and books somewhere else before you reply.</li>
-<li>Two clients turn up for the same 10am slot because the booking was in someone&#x27;s head.</li>
-<li>You answer &quot;how much for knotless?&quot; twenty times a week.</li>
+<li>Fake or forwarded tickets you can&#x27;t tell apart from real ones.</li>
+<li>A long queue at the gate while someone searches a printed list.</li>
+<li>No clear count of who&#x27;s coming until the night itself.</li>
 </ul>
 <h2>What VEKA does for you</h2>
 <div class="feat">
-<div><b>Your price list, always answered</b>Services, prices and how long each takes, on one page clients can check any time.</div>
-<div><b>Book a stylist</b>Clients can pick who does their hair. Show stylists&#x27; first names or a code like &quot;Stylist 2&quot;.</div>
-<div><b>No double bookings</b>Every booking lands in one calendar, so a taken slot is never offered again.</div>
-<div><b>Chat with your salon</b>Clients ask questions on your page and get answers about prices, hours and free times, day or night.</div>
-<div><b>Updates by email</b>When you move or cancel a booking, the client gets an email automatically.</div>
-<div><b>Link in bio and QR poster</b>Put your VEKA link in your Instagram bio and print the QR poster for your mirror.</div>
+<div><b>An event page</b>Date, venue, ticket types and prices on one page you share everywhere.</div>
+<div><b>QR ticket for every guest</b>Each booking gets its own QR code. Scanning it shows who booked.</div>
+<div><b>Scan at the door</b>Your team checks guests in from a phone, and a ticket can&#x27;t be used twice.</div>
+<div><b>Live headcount</b>See how many tickets are booked and how many guests are in.</div>
+<div><b>Chat with your event</b>Guests ask about time, venue and dress code and get an answer straight away.</div>
+<div><b>Also works for workshops</b>Classes, church programmes, launches and pop-ups work the same way.</div>
 </div>
 <h2>How it works</h2>
 <ol>
@@ -94,17 +96,18 @@ footer a{color:var(--muted);margin-right:14px;text-decoration:none}
 <p class="small">You can stop any time. Your customers never pay anything to use your page.</p>
 <div class="cta"><p><strong>Try it on your own business.</strong> If it doesn't save you time in 30 days, you've lost nothing.</p><a class="btn" href="https://veka.thedaveka.com/register">Start free</a></div>
 <h2>Questions</h2>
-<details><summary>Can clients choose a specific stylist?</summary><p>Yes. Add your stylists by first name (or a code if you prefer) and clients pick who they want and see only that person&#x27;s free times.</p></details>
+<details><summary>Can a ticket be used twice?</summary><p>No. Once a QR ticket is scanned at the door it&#x27;s marked as used.</p></details>
 <details><summary>Do my customers need to download an app?</summary><p>No. Your VEKA page opens in any phone browser from a link or a QR code. Customers book in under a minute.</p></details>
 <details><summary>Does VEKA work on WhatsApp?</summary><p>Today customers book and chat on your VEKA page, and get email updates. Connecting VEKA to your business&#x27;s WhatsApp is awaiting Meta&#x27;s approval; we&#x27;ll switch it on for you as soon as it&#x27;s ready.</p></details>
 <details><summary>How long does setup take?</summary><p>Most businesses are live in about 15 minutes: add your services and prices, your opening hours, and share your link. We can also set it up with you.</p></details>
 <h2>VEKA for other businesses</h2>
-<p class="others"><a href="/veka/barbers-lagos">Barbers</a> <a href="/veka/clinics-lagos">Clinics and dental practices</a> <a href="/veka/restaurants-lagos">Restaurants and food spots</a> <a href="/veka/event-tickets-lagos">Event organisers</a></p>
+<p class="others"><a href="/veka/salons">Salons</a> <a href="/veka/barbers">Barbers</a> <a href="/veka/clinics">Clinics and dental practices</a> <a href="/veka/restaurants">Restaurants and food spots</a></p>
 <p class="small">Questions? Email <a href="mailto:hello@thedaveka.com">hello@thedaveka.com</a> or call 0808 108 8007.</p>
 </main>
 <footer>
   <span>&copy; 2026 TheDaveka Technologies &middot; Lagos, Nigeria</span><br>
   <a href="/">Home</a><a href="/veka">VEKA</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
 </footer>
+<script src="/veka/pulse.js?v=1" defer></script>
 </body>
 </html>

@@ -14,6 +14,31 @@
       "source": "/sentinel",
       "destination": "https://app.thedaveka.com",
       "permanent": false
+    },
+    {
+      "source": "/veka/salons-lagos",
+      "destination": "/veka/salons",
+      "permanent": true
+    },
+    {
+      "source": "/veka/barbers-lagos",
+      "destination": "/veka/barbers",
+      "permanent": true
+    },
+    {
+      "source": "/veka/clinics-lagos",
+      "destination": "/veka/clinics",
+      "permanent": true
+    },
+    {
+      "source": "/veka/restaurants-lagos",
+      "destination": "/veka/restaurants",
+      "permanent": true
+    },
+    {
+      "source": "/veka/event-tickets-lagos",
+      "destination": "/veka/event-tickets",
+      "permanent": true
     }
   ],
   "headers": [
