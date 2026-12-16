@@ -3,7 +3,7 @@ var c=document.getElementById('pulse');if(!c||!c.getContext)return;
 var x=c.getContext('2d'),vc=document.createElement('canvas'),vx=vc.getContext('2d');
 var W,H,R,cx,cy,veins=[],maxD=1,dpr=Math.min(window.devicePixelRatio||1,1.5);
 var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var SPEED=260,bpm=60,target=60,beats=[],nextBeat=0,last=0,phase=0,running=true;
+var raf=0,lowBatt=false,SPEED=260,bpm=60,target=60,beats=[],nextBeat=0,last=0,phase=0,running=true;
 function rnd(s){return function(){s=(s*16807)%2147483647;return(s-1)/2147483646}}
 function grow(r,px,py,ang,len,d0,depth,list){
   var pts=[[px,py]],a=ang,step=12,n=Math.max(4,len/step|0),d=d0;
@@ -24,21 +24,25 @@ function build(){
     vx.beginPath();vx.moveTo(v.p[0][0],v.p[0][1]);for(var i=1;i<v.p.length;i++)vx.lineTo(v.p[i][0],v.p[i][1]);
     vx.strokeStyle='rgba(111,168,255,'+(v.depth?0.035:0.06)+')';vx.lineWidth=v.w;vx.stroke();
   });
+  // static veins become the canvas's CSS background: drawn once, not every frame
+  c.style.backgroundImage='url('+vc.toDataURL()+')';c.style.backgroundSize='100% 100%';
 }
+// the core glow is painted once and reused every frame
+var glow=document.createElement('canvas');glow.width=glow.height=256;
+(function(){var g2=glow.getContext('2d'),gg=g2.createRadialGradient(128,128,0,128,128,128);
+gg.addColorStop(0,'rgba(111,168,255,0.26)');gg.addColorStop(1,'rgba(47,107,255,0)');g2.fillStyle=gg;g2.fillRect(0,0,256,256)})();
 function heart(t){ // lub-dub envelope, t seconds since beat
   var a=Math.exp(-Math.pow((t-0.06)/0.06,2)),b=0.6*Math.exp(-Math.pow((t-0.3)/0.07,2));return a+b;
 }
 function draw(now){
-  if(!running)return;requestAnimationFrame(draw);
+  if(!running)return;raf=requestAnimationFrame(draw);
   if(now-last<33)return;var dt=Math.min(.1,(now-(last||now))/1000);last=now;var s=now/1000;
   bpm+=(target-bpm)*Math.min(1,dt*1.5);
   if(s>=nextBeat){beats.push(s);if(beats.length>4)beats.shift();nextBeat=s+60/bpm}
-  x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.drawImage(vc,0,0,W,H);
+  x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
   var lb=beats[beats.length-1]||0,h=heart(s-lb);
   // core glow
-  var g=x.createRadialGradient(cx,cy,0,cx,cy,140+40*h);
-  g.addColorStop(0,'rgba(111,168,255,'+(0.10+0.16*h)+')');g.addColorStop(1,'rgba(47,107,255,0)');
-  x.fillStyle=g;x.beginPath();x.arc(cx,cy,180+40*h,0,7);x.fill();
+  var gr=140+40*h;x.globalAlpha=Math.min(1,(0.10+0.16*h)/0.26);x.drawImage(glow,cx-gr,cy-gr,gr*2,gr*2);x.globalAlpha=1;
   x.lineCap='round';
   for(var b=0;b<beats.length;b++){
     var tb=s-beats[b],front=SPEED*tb;if(front>maxD+80)continue;
@@ -57,8 +61,12 @@ function draw(now){
   }
 }
 build();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();if(still)stat()},150)});
-function stat(){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.drawImage(vc,0,0,W,H)}
+function start(){cancelAnimationFrame(raf);running=true;last=0;raf=requestAnimationFrame(draw)}
+function stat(){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H)}
+var nc=navigator.connection;if(nc&&nc.saveData)still=true;
 if(still){stat();return}
+// low battery and not charging: settle to the still veins
+if(navigator.getBattery)navigator.getBattery().then(function(b){function chk(){lowBatt=b.level<0.2&&!b.charging;if(lowBatt){running=false;stat()}else if(!running&&!document.hidden){start()}}b.addEventListener('levelchange',chk);b.addEventListener('chargingchange',chk);chk()}).catch(function(){});
 // the heart quickens a little when someone is about to start
 document.querySelectorAll('.btn').forEach(function(el){
   el.addEventListener('mouseenter',function(){target=84});el.addEventListener('mouseleave',function(){target=60});
@@ -66,6 +74,6 @@ document.querySelectorAll('.btn').forEach(function(el){
 });
 // a tap anywhere sends one extra beat
 addEventListener('pointerdown',function(){var s=performance.now()/1000;if(s-(beats[beats.length-1]||0)>.35){beats.push(s);if(beats.length>4)beats.shift();nextBeat=s+60/bpm}});
-document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running){last=0;requestAnimationFrame(draw)}});
-requestAnimationFrame(draw);
+document.addEventListener('visibilitychange',function(){if(document.hidden){running=false}else if(!lowBatt){start()}});
+start();
 })();
