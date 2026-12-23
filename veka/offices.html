@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff attendance and visitor booking for offices | VEKA by TheDaveka</title>
+<meta name="description" content="Know who is in the office and who is visiting, from your phone. Staff sign in with one tap, visitors book ahead and get a pass number. No machine, no app. Free for the first 30 days.">
+<link rel="canonical" href="https://www.thedaveka.com/veka/offices">
+<meta property="og:title" content="Replace the sign-in sheet and the visitor book">
+<meta property="og:description" content="Know who is in the office and who is visiting, from your phone. Staff sign in with one tap, visitors book ahead and get a pass number. No machine, no app. Free for the first 30 days.">
+<meta property="og:url" content="https://www.thedaveka.com/veka/offices">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--panel:#0a1120;--rule:rgba(111,168,255,.16);--rule2:rgba(111,168,255,.32);--blue:#2f6bff;--blue2:#6fa8ff;--text:#eef2fa;--muted:#93a0b8;--faint:#57607a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 480px at 82% -8%,rgba(47,107,255,.14),transparent 60%)}
+a{color:var(--blue2)}
+h1,h2,h3,.wordmark{font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
+#pulse{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;gap:12px;flex-wrap:wrap}
+.wordmark{font-size:19px;font-weight:600;color:var(--text);text-decoration:none}.wordmark span{color:var(--blue2)}
+header nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px}
+.kicker{color:var(--blue2);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:10px 0 14px}
+.lede{color:var(--muted);font-size:18.5px}
+h2{font-size:25px;margin:42px 0 8px}
+h3{font-size:19px;margin:22px 0 4px}
+p,li{color:#c8d1e2}
+li{margin:6px 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.feat div{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;font-size:15.5px;color:#c8d1e2}
+.feat b{display:block;color:var(--text);margin-bottom:4px;font-family:'Space Grotesk',sans-serif}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);color:#c8d1e2;vertical-align:top}
+th{color:var(--text)}
+.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(47,107,255,.18),rgba(47,107,255,.05));border:1px solid var(--rule2);border-radius:12px;padding:20px 22px;margin:34px 0}
+.cta p{margin:0;max-width:46ch;color:var(--muted)}.cta strong{color:var(--text)}
+.btn{display:inline-block;background:var(--blue2);color:#05070d;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:6px;white-space:nowrap}
+details{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--text)}
+details p{margin:8px 0 0}
+.small{font-size:14px;color:var(--faint)}
+.others a{display:inline-block;margin:4px 14px 4px 0}
+footer{border-top:1px solid var(--rule);margin-top:50px;padding-top:20px;padding-bottom:40px;font-size:13.5px;color:var(--faint)}
+footer a{color:var(--muted);margin-right:14px;text-decoration:none}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "VEKA", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "20000", "priceCurrency": "NGN"}, "publisher": {"@type": "Organization", "name": "TheDaveka Technologies", "url": "https://www.thedaveka.com/"}, "url": "https://www.thedaveka.com/veka/offices"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do we need to buy a clock-in machine?", "acceptedAnswer": {"@type": "Answer", "text": "No. Staff sign in from their own phones. VEKA checks they are at the office using your office Wi-Fi, or a QR code you print once and stick on the door."}}, {"@type": "Question", "name": "Does the door QR code change every day?", "acceptedAnswer": {"@type": "Answer", "text": "No. You print it once. It only works on phones of staff who opened their personal sign-in link, and you can make a new one any time if it leaks."}}, {"@type": "Question", "name": "Does VEKA track where my staff are?", "acceptedAnswer": {"@type": "Answer", "text": "No. VEKA only records the time each person signs in and out, and how (Wi-Fi, door code or added by an admin). No location tracking and no screen tracking."}}, {"@type": "Question", "name": "Do visitors need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. They book from your VEKA page in any phone browser and get a pass with a 4-digit number to show at reception."}}, {"@type": "Question", "name": "Which plan do we need?", "acceptedAnswer": {"@type": "Answer", "text": "Visitor bookings come with every plan. Staff attendance comes with VEKA Business and VEKA Manager, and VEKA Manager adds staff and visitor numbers to the daily report. Everything is open during the first 30 days."}}]}]}
+</script>
+</head>
+<body>
+<canvas id="pulse" aria-hidden="true"></canvas>
+<header>
+  <a href="/" class="wordmark">The<span>Daveka</span></a>
+  <nav><a href="/veka">VEKA</a><a href="/#faq">FAQ</a></nav>
+</header>
+<main>
+<div class="kicker">VEKA Office · Offices, schools, estates, NGOs</div>
+<h1>Replace the sign-in sheet and the visitor book</h1>
+<p class="lede">Know who is in, who has left and who is visiting, from your phone. Staff sign in with one tap. Visitors book ahead and arrive with a pass number. No clock-in machine to buy and no app to install.</p>
+<div class="cta"><p><strong>Free for the first 30 days.</strong> Set up in about 15 minutes. No card needed.</p><a class="btn" href="https://veka.thedaveka.com/register">Start free</a></div>
+<h2>Sound familiar?</h2>
+<ul>
+<li>A sign-in sheet where everyone arrived at exactly 8:00.</li>
+<li>A visitor book nobody can read, and no idea who is in the building right now.</li>
+<li>Guests waiting at reception because nobody knew they were coming.</li>
+</ul>
+<h2>What VEKA does for your office</h2>
+<div class="feat">
+<div><b>One tap to sign in</b>Each person gets a private link on their phone. They tap &ldquo;I&#x27;m in&rdquo; when they arrive and &ldquo;I&#x27;m out&rdquo; when they leave.</div>
+<div><b>Only counts at the office</b>Sign-ins work on your office Wi-Fi, or by scanning the QR code on your door. Not from home.</div>
+<div><b>Today at a glance</b>See who is in, who has signed out and who hasn&#x27;t come, live, and look back over the last 60 days.</div>
+<div><b>Visitors book ahead</b>Guests pick who they&#x27;re seeing, the day and time from your VEKA page, and get a pass with a 4-digit number.</div>
+<div><b>A front desk on any screen</b>See who is in the building, who is expected and who is coming this week. Sign walk-ins in with one tap.</div>
+<div><b>Respects your staff</b>Only sign-in and sign-out times are kept. No location or screen tracking. Records delete themselves.</div>
+</div>
+<h2>How it works</h2>
+<ol>
+<li>Sign up, choose &ldquo;Offices &amp; teams&rdquo; and add your staff by first name.</li>
+<li>Send each person their sign-in link on WhatsApp, save your office Wi-Fi in one tap, and print the door QR poster.</li>
+<li>Share your VEKA link with visitors. You see staff and visitors on two simple pages.</li>
+</ol>
+<h2>What it costs</h2>
+<p>Everything is open for the first 30 days free. Then pick a monthly plan. No card needed to start.</p>
+<table><tr><th>Plan</th><th>Price</th><th>For your office</th></tr>
+<tr><td>VEKA Assistant</td><td>&#8358;10,000 / month</td><td>Visitor bookings with pass numbers, the front desk and walk-ins</td></tr>
+<tr><td>VEKA Business</td><td>&#8358;20,000 / month</td><td>Adds staff attendance for up to 10 staff: sign-in links, office Wi-Fi, door QR code and history</td></tr>
+<tr><td>VEKA Manager</td><td>&#8358;50,000 / month</td><td>Unlimited staff, and a daily report emailed every evening that includes who signed in and how many visitors came</td></tr></table>
+<p class="small">You can stop any time. Your visitors never pay anything to use your page.</p>
+<div class="cta"><p><strong>Try it in your own office.</strong> If it doesn&#x27;t replace the sheet and the book in 30 days, you&#x27;ve lost nothing.</p><a class="btn" href="https://veka.thedaveka.com/register">Start free</a></div>
+<h2>Questions</h2>
+<details><summary>Do we need to buy a clock-in machine?</summary><p>No. Staff sign in from their own phones. VEKA checks they are at the office using your office Wi-Fi, or a QR code you print once and stick on the door.</p></details>
+<details><summary>Does the door QR code change every day?</summary><p>No. You print it once. It only works on phones of staff who opened their personal sign-in link, and you can make a new one any time if it leaks.</p></details>
+<details><summary>Does VEKA track where my staff are?</summary><p>No. VEKA only records the time each person signs in and out, and how (Wi-Fi, door code or added by an admin). No location tracking and no screen tracking.</p></details>
+<details><summary>Do visitors need to download an app?</summary><p>No. They book from your VEKA page in any phone browser and get a pass with a 4-digit number to show at reception.</p></details>
+<details><summary>Which plan do we need?</summary><p>Visitor bookings come with every plan. Staff attendance comes with VEKA Business and VEKA Manager, and VEKA Manager adds staff and visitor numbers to the daily report. Everything is open during the first 30 days.</p></details>
+<h2>VEKA for other businesses</h2>
+<p class="others"><a href="/veka/salons">Salons</a> <a href="/veka/barbers">Barbers</a> <a href="/veka/clinics">Clinics and dental practices</a> <a href="/veka/restaurants">Restaurants and food spots</a> <a href="/veka/event-tickets">Event organisers</a></p>
+<p class="small">Questions? Email <a href="mailto:hello@thedaveka.com">hello@thedaveka.com</a> or call 0808 108 8007.</p>
+</main>
+<footer>
+  <span>&copy; 2026 TheDaveka Technologies &middot; Lagos, Nigeria</span><br>
+  <a href="/">Home</a><a href="/veka">VEKA</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
+</footer>
+<script src="/veka/pulse.js?v=3" defer></script>
+</body>
+</html>
