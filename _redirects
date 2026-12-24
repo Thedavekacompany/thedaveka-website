@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects (mirrors vercel.json "redirects")
+/app                        https://app.thedaveka.com              302
+/app/*                      https://app.thedaveka.com/app/:splat   302
+/sentinel                   https://app.thedaveka.com              302
+/veka/salons-lagos          /veka/salons                           301
+/veka/barbers-lagos         /veka/barbers                          301
+/veka/clinics-lagos         /veka/clinics                          301
+/veka/restaurants-lagos     /veka/restaurants                      301
+/veka/event-tickets-lagos   /veka/event-tickets                    301
