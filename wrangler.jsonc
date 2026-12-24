@@ -1,0 +1,14 @@
+{
+  // Cloudflare Worker for www.thedaveka.com: static site + the Quotes Premium check.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thedaveka-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,11 @@
+# Files that are NOT published as website pages
+.git
+.github
+.assetsignore
+wrangler.jsonc
+worker
+functions
+api
+vercel.json
+node_modules
+README.md
