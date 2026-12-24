@@ -7,5 +7,6 @@ worker
 functions
 api
 vercel.json
+.vercelignore
 node_modules
 README.md
